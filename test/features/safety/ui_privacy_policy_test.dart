@@ -66,10 +66,9 @@ void main() {
         findsOneWidget,
       );
       expect(find.textContaining(PrivacyPolicyInfo.controller), findsOneWidget);
-      expect(
-        find.textContaining(PrivacyPolicyInfo.privacyEmail),
-        findsOneWidget,
-      );
+      // Privacy e sicurezza possono avere la stessa casella: allora compare
+      // più volte (chi siamo, moderazione, diritti).
+      expect(find.textContaining(PrivacyPolicyInfo.privacyEmail), findsWidgets);
       expect(find.textContaining(SafetyContact.email), findsWidgets);
       expect(find.textContaining(PrivacyPolicyInfo.publicUrl), findsOneWidget);
     });

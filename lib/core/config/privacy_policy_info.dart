@@ -5,10 +5,11 @@
 /// dell'app → Norme sulla privacy). Il contatto di sicurezza resta in
 /// `SafetyContact`.
 ///
-/// **SEGNAPOSTO da compilare prima della pubblicazione** (come nella bozza
-/// `docs/privacy/informativa_bozza.md`): tutti i valori tra parentesi
-/// quadre e l'URL `.example`, che è un dominio riservato (RFC 2606) e non
-/// esiste. Il testo dell'informativa è negli ARB (`privacy_*`): se cambia
+/// Titolare, contatto e URL sono quelli veri (titolare: persona fisica).
+/// Restano da **confermare** hosting, durata dei log e garanzie per gli Stati
+/// Uniti (`TODO(privacy)` sotto), perché dipendono dal fornitore che si
+/// sceglierà per il server. Le pagine pubbliche (`docs/sito_pubblico/`) devono
+/// dire le stesse cose. Il testo dell'informativa è negli ARB (`privacy_*`): se cambia
 /// nella sostanza si alzano [version] e [lastUpdated], e lo si dice
 /// nell'app (sezione "Modifiche").
 class PrivacyPolicyInfo {
@@ -17,23 +18,22 @@ class PrivacyPolicyInfo {
   /// Versione del testo dell'informativa mostrato nell'app.
   static const version = 1;
 
-  /// Data dell'ultimo aggiornamento del testo (mese da 1 a 12).
-  /// TODO(privacy): la data di pubblicazione dell'informativa definitiva.
+  /// Data dell'ultimo aggiornamento del testo (mese da 1 a 12): uguale a
+  /// quella delle pagine pubbliche.
   static const lastUpdatedYear = 2026;
-  static const lastUpdatedMonth = 10;
-  static const lastUpdatedDay = 23;
+  static const lastUpdatedMonth = 11;
+  static const lastUpdatedDay = 6;
 
   static DateTime get lastUpdated =>
       DateTime(lastUpdatedYear, lastUpdatedMonth, lastUpdatedDay);
 
-  /// Titolare del trattamento: ragione sociale, sede, P.IVA.
-  /// TODO(privacy): compilare.
-  static const controller =
-      '[Titolare da compilare: ragione sociale, sede, P.IVA]';
+  /// Titolare del trattamento: una persona fisica, a titolo personale.
+  /// TODO(privacy): se serve (consulente), aggiungere residenza o sede.
+  static const controller = 'Sepehr Amini';
 
-  /// Casella per le richieste privacy (diritti, consenso, reclami).
-  /// TODO(privacy): una casella vera e presidiata.
-  static const privacyEmail = '[privacy@… da compilare]';
+  /// Casella per le richieste privacy (diritti, consenso, reclami): la
+  /// stessa del contatto di sicurezza (`SafetyContact`).
+  static const privacyEmail = 'amini.sep@gmail.com';
 
   /// Contatto del Responsabile della protezione dei dati, se nominato
   /// (`null` = non nominato: la riga non si mostra).
@@ -41,21 +41,27 @@ class PrivacyPolicyInfo {
   static const String? dpoContact = null;
 
   /// Il fornitore di hosting dei server e il Paese (responsabile art. 28).
-  /// TODO(privacy): compilare.
+  /// TODO(privacy): scrivere il nome del fornitore appena scelto (e farlo
+  /// uguale nella pagina pubblica); oggi dice solo che è nell'UE.
   static const hostingProvider =
-      '[Fornitore di hosting, Paese UE: da compilare]';
+      'Un fornitore di hosting con sede nell\'Unione europea';
 
   /// Per quanto il fornitore di hosting tiene i log tecnici (IP e orari).
-  /// TODO(privacy): compilare (raccomandazione DPIA: ≤ 7 giorni).
-  static const hostingLogRetention = '[… giorni: da compilare]';
+  /// TODO(privacy): impostarlo davvero sul server (raccomandazione DPIA:
+  /// ≤ 7 giorni) prima di pubblicare.
+  static const hostingLogRetention = 'fino a 7 giorni';
 
   /// Le garanzie per i trasferimenti verso gli Stati Uniti (Apple, Google).
   /// TODO(privacy): verificare con il consulente.
   static const transferSafeguards =
-      '[Data Privacy Framework UE-USA / clausole contrattuali tipo: da '
-      'verificare]';
+      'Data Privacy Framework UE-USA o clausole contrattuali tipo';
 
   /// Indirizzo web stabile dell'informativa pubblicata (richiesto dagli
-  /// store). TODO(privacy): l'URL vero.
-  static const publicUrl = 'https://raen.example/privacy';
+  /// store). Pagine in `docs/sito_pubblico/lemani/`, da copiare nel sito.
+  static const publicUrl = 'https://jsepehr.github.io/lemani/privacy.html';
+
+  /// Pagina pubblica degli standard di sicurezza per i minori (Play Console,
+  /// norme "Child Safety Standards" per le app Social e Dating).
+  static const childSafetyUrl =
+      'https://jsepehr.github.io/lemani/child-safety.html';
 }

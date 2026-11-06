@@ -22,7 +22,7 @@
 
 ## 2. App: modifiche prima della release (codice non toccato in questa revisione)
 
-- [ ] **[B]** **Email di sicurezza** vera e presidiata in `lib/core/config/safety_contact.dart:12` (oggi `safety@raen.example`, che non riceve posta).
+- [x] **[B]** **Email di sicurezza** vera e presidiata in `lib/core/config/safety_contact.dart`: `amini.sep@gmail.com` (stessa casella dell'informativa). Controllare che sia letta regolarmente.
 - [x] **[B]** **Informativa privacy in app**: `UiPrivacyPolicy` (testi `privacy_*` negli ARB di tutte le lingue), dal menu laterale, da "Informazioni", dal profilo (anche nell'onboarding, accanto a consenso e termini) e dai termini d'uso. Resta da compilare `lib/core/config/privacy_policy_info.dart` (segnaposto `TODO(privacy)`: titolare, email, hosting, garanzie, data) e da pubblicare l'URL (§1).
 - [x] **[B, Android]** **Informativa in evidenza** sulla posizione anche in background, **prima** della richiesta del permesso: `UiLocationDisclosure` al tap su Start, finché il permesso non è concesso; anche su iOS, con il testo "solo con l'app aperta" (testi in [store_privacy.md](store_privacy.md) §C).
 - [x] Ritiro del consenso immediato: una modifica del profilo da online che cambia genere, chi cerchi, "mostra il mio genere" o fa perdere il consenso chiude prima la sessione, con conferma (`UpdateProfileUseCase`, DPIA D4 e §6.9). Le lingue valgono dal prossimo Start (il luogo si sceglie a ogni Start, non si cambia da online).

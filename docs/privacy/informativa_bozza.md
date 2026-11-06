@@ -4,6 +4,8 @@
 >
 > **Nell'app c'è già** (`UiPrivacyPolicy`, dal menu, da "Informazioni", dal profilo e dai termini d'uso): i testi sono gli ARB `privacy_*` (`lib/l10n/app_*.arb`), che fanno da fonte; questa bozza va tenuta allineata a loro. Versione e data come in `PrivacyPolicyInfo` (`version`, `lastUpdated`). **Manca l'indirizzo web pubblico** (richiesto da App Store Connect e da Play Console): oggi `PrivacyPolicyInfo.publicUrl` è il segnaposto `https://raen.example/privacy` (vedi la checklist).
 
+> **Pubblicata come pagina web:** [../sito_pubblico/lemani/privacy.html](../sito_pubblico/lemani/privacy.html) (titolare Sepehr Amini, contatto amini.sep@gmail.com, indirizzo `https://jsepehr.github.io/lemani/privacy.html`). Se cambia qualcosa qui, aggiornare anche quella pagina, gli ARB e `PrivacyPolicyInfo`. Gli standard per i minori sono in [../sito_pubblico/lemani/child-safety.html](../sito_pubblico/lemani/child-safety.html).
+
 ---
 
 ## Versione italiana

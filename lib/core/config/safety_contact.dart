@@ -3,11 +3,11 @@
 /// per contattare chi la gestisce). È **l'unico** posto in cui è scritto:
 /// lo mostra la pagina "Sicurezza e segnalazioni" (`UiSafety`).
 ///
-/// **SEGNAPOSTO da sostituire prima della pubblicazione** con una casella
-/// vera e presidiata: il dominio `.example` è riservato (RFC 2606) e non
-/// riceve posta.
+/// Deve restare una casella **presidiata**: la stessa dell'informativa
+/// (`PrivacyPolicyInfo.privacyEmail`) e delle pagine pubbliche
+/// (`docs/sito_pubblico/`).
 class SafetyContact {
   const SafetyContact._();
 
-  static const email = 'safety@raen.example';
+  static const email = 'amini.sep@gmail.com';
 }
