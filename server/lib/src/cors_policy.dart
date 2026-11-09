@@ -6,10 +6,10 @@ import 'dart:io';
 /// chrome` gira su un'origine diversa dal server): le app Android/iOS non
 /// applicano la same-origin policy. Quindi:
 /// - **sviluppo** (default): `Access-Control-Allow-Origin: *`;
-/// - **production** (`RAEN_ENV=production`): **nessun** header CORS, il
+/// - **production** (`LEMANI_ENV=production`): **nessun** header CORS, il
 ///   browser blocca le chiamate da altre origini — a meno che
 ///   `CORS_ALLOW_ORIGIN` elenchi origini precise (separate da virgola, es.
-///   `https://raen.example`): allora solo quelle, riecheggiate come
+///   `https://lemani.example`): allora solo quelle, riecheggiate come
 ///   `Access-Control-Allow-Origin` con `Vary: Origin`.
 /// - `CORS_ALLOW_ORIGIN=*` forza il vecchio comportamento in qualunque
 ///   ambiente (sconsigliato in production), `CORS_ALLOW_ORIGIN=none` lo
@@ -23,7 +23,7 @@ class CorsPolicy {
   factory CorsPolicy.fromEnvironment(Map<String, String> environment) {
     final raw = (environment['CORS_ALLOW_ORIGIN'] ?? '').trim();
     final production =
-        (environment['RAEN_ENV'] ?? '').trim().toLowerCase() == 'production';
+        (environment['LEMANI_ENV'] ?? '').trim().toLowerCase() == 'production';
     if (raw.isEmpty) {
       return production
           ? const CorsPolicy._()
@@ -61,7 +61,7 @@ class CorsPolicy {
       'Access-Control-Allow-Origin': allowed,
       'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
       // `Authorization` non c'è apposta (vedi la doc della classe).
-      'Access-Control-Allow-Headers': 'Content-Type, X-Raen-Protocol',
+      'Access-Control-Allow-Headers': 'Content-Type, X-Lemani-Protocol',
       if (!allowAny) 'Vary': 'Origin',
     };
   }

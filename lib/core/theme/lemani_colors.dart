@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 /// Colori del brand che non hanno un ruolo adatto nel `ColorScheme` di
-/// Material, letti dai widget con `RaenColors.of(context)` — mai hex nei widget.
+/// Material, letti dai widget con `LemaniColors.of(context)` — mai hex nei widget.
 ///
 /// - **heart**: il rosso del cuore dell'icona. È un accento *positivo* e raro
 ///   (richieste, "Sì", match, probabilità alta): sta qui e non in
@@ -14,8 +14,8 @@ import 'package:flutter/material.dart';
 /// - **photoScrim/onPhoto**: velo e icone sopra una foto, uguali nei due temi
 ///   perché dipendono dalla foto, non dallo sfondo dell'app.
 @immutable
-class RaenColors extends ThemeExtension<RaenColors> {
-  const RaenColors({
+class LemaniColors extends ThemeExtension<LemaniColors> {
+  const LemaniColors({
     required this.heart,
     required this.onHeart,
     required this.heartContainer,
@@ -41,12 +41,12 @@ class RaenColors extends ThemeExtension<RaenColors> {
   final Color photoScrim;
   final Color onPhoto;
 
-  static RaenColors of(BuildContext context) =>
-      Theme.of(context).extension<RaenColors>()!;
+  static LemaniColors of(BuildContext context) =>
+      Theme.of(context).extension<LemaniColors>()!;
 
   // Contrasti WCAG verificati: onHeart/heart 4.58, onHeartContainer/
   // heartContainer 9.22, onHeartDisc/heartDisc 4.58, onHero/hero 9.63.
-  static const light = RaenColors(
+  static const light = LemaniColors(
     heart: Color(0xFFE3262E),
     onHeart: Color(0xFFFFFFFF),
     heartContainer: Color(0xFFFFE3E1),
@@ -62,7 +62,7 @@ class RaenColors extends ThemeExtension<RaenColors> {
 
   // Contrasti WCAG verificati: onHeart/heart 6.88, heart su surface 6.77,
   // onHeartContainer/heartContainer 10.80, onHero/hero 13.25.
-  static const dark = RaenColors(
+  static const dark = LemaniColors(
     heart: Color(0xFFFF6B72),
     onHeart: Color(0xFF2B0005),
     heartContainer: Color(0xFF5C0A12),
@@ -77,7 +77,7 @@ class RaenColors extends ThemeExtension<RaenColors> {
   );
 
   @override
-  RaenColors copyWith({
+  LemaniColors copyWith({
     Color? heart,
     Color? onHeart,
     Color? heartContainer,
@@ -90,7 +90,7 @@ class RaenColors extends ThemeExtension<RaenColors> {
     Color? photoScrim,
     Color? onPhoto,
   }) {
-    return RaenColors(
+    return LemaniColors(
       heart: heart ?? this.heart,
       onHeart: onHeart ?? this.onHeart,
       heartContainer: heartContainer ?? this.heartContainer,
@@ -106,9 +106,9 @@ class RaenColors extends ThemeExtension<RaenColors> {
   }
 
   @override
-  RaenColors lerp(RaenColors? other, double t) {
+  LemaniColors lerp(LemaniColors? other, double t) {
     if (other == null) return this;
-    return RaenColors(
+    return LemaniColors(
       heart: Color.lerp(heart, other.heart, t)!,
       onHeart: Color.lerp(onHeart, other.onHeart, t)!,
       heartContainer: Color.lerp(heartContainer, other.heartContainer, t)!,

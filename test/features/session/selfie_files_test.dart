@@ -43,7 +43,7 @@ void main() {
   late SelfieLocalDataSourceImpl dataSource;
 
   setUp(() async {
-    cache = await Directory.systemTemp.createTemp('raen_selfie_test_');
+    cache = await Directory.systemTemp.createTemp('lemani_selfie_test_');
     camera = _FakeCamera(cache);
     dataSource = SelfieLocalDataSourceImpl(pickImage: camera.shoot);
   });

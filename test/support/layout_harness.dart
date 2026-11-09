@@ -250,7 +250,7 @@ class _NoNearby implements WatchNearbyPeopleUseCase {
   }) => const Stream.empty();
 }
 
-/// L'app intera (`RaenApp`) su repository finti, nella lingua del caso:
+/// L'app intera (`LemaniApp`) su repository finti, nella lingua del caso:
 /// serve per le pagine che si raggiungono solo navigando (home offline,
 /// demo online con il banner del paywall, richieste, tendina, chat).
 class LayoutWorld {
@@ -384,7 +384,7 @@ class LayoutWorld {
           ),
         ),
       ],
-      child: const RaenApp(),
+      child: const LemaniApp(),
     );
   }
 }

@@ -31,7 +31,7 @@ class Profile extends Equatable {
 
   /// La versione attuale del testo del **consenso al dato sensibile** (art. 9
   /// GDPR: genere + "chi cerchi", la casella di `UiProfile`, testo
-  /// `i_agree_that_raen_uses_my_gender_and_who_i_want_to_meet`). Se quel
+  /// `i_agree_that_lemani_uses_my_gender_and_who_i_want_to_meet`). Se quel
   /// testo cambia nella sostanza si alza di uno: chi aveva acconsentito alla
   /// versione precedente deve riconfermare (al salvataggio del profilo e
   /// allo Start, vedi `SaveProfileUseCase`/`StartSessionUseCase`). Prova del

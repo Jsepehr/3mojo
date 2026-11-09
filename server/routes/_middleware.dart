@@ -5,7 +5,7 @@ import 'package:threemojo_server/src/cors_policy.dart';
 /// (porte diverse, es. `flutter run -d chrome`) — senza CORS il browser
 /// blocca tutte le chiamate, anche in locale. Non serve invece per
 /// Android/iOS/desktop, che non applicano same-origin policy: per questo in
-/// production (`RAEN_ENV=production`) gli header CORS non ci sono, salvo
+/// production (`LEMANI_ENV=production`) gli header CORS non ci sono, salvo
 /// `CORS_ALLOW_ORIGIN` (vedi `CorsPolicy`).
 Handler middleware(Handler handler) => handler.use(_cors());
 

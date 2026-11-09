@@ -10,7 +10,7 @@
 #                         nel repository)
 #
 # Si ferma (exit 1) con un messaggio se in config mancano o sono segnaposto
-# (TODO_REPLACE, "example", raen.example): API_BASE_URL (https),
+# (TODO_REPLACE, "example", lemani.example): API_BASE_URL (https),
 # REAL_PAYMENTS=true, IOS_UNLOCK_PRODUCT_ID, ANDROID_UNLOCK_PRODUCT_ID,
 # GOOGLE_CLOUD_PROJECT_NUMBER. Una release senza queste cose si avvierebbe ma
 # "Non disponibile" ai pagamenti e senza server: meglio non costruirla.
@@ -60,7 +60,7 @@ if not isinstance(cfg, dict):
     print(f"ERRORE: {path} deve essere un oggetto JSON.", file=sys.stderr)
     sys.exit(1)
 
-PLACEHOLDER = re.compile(r"TODO_REPLACE|example|raen\.example", re.IGNORECASE)
+PLACEHOLDER = re.compile(r"TODO_REPLACE|example|lemani\.example", re.IGNORECASE)
 errors = []
 
 def text(key):

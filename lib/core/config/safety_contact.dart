@@ -9,5 +9,5 @@
 class SafetyContact {
   const SafetyContact._();
 
-  static const email = 'safety@raen.example';
+  static const email = 'safety@lemani.example';
 }

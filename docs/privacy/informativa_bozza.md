@@ -2,7 +2,7 @@
 
 > **Bozza tecnica, non consulenza legale.** Testo da rivedere con un consulente prima della pubblicazione. I campi **[tra parentesi quadre]** li compila il titolare (gli stessi segnaposto `TODO(privacy)` di `lib/core/config/privacy_policy_info.dart`). Ogni affermazione corrisponde al codice attuale (commit `4f7cae1` più le modifiche della [DPIA](dpia.md) 0.2): se il codice cambia, va aggiornata (vedi [dpia.md](dpia.md) §9). Acquisti e verifica del dispositivo sono scritti in forma condizionale ("Se acquisti…", "Quando è attiva…"), come nell'app: il testo resta vero con o senza pagamenti reali e attestazione accesi.
 >
-> **Nell'app c'è già** (`UiPrivacyPolicy`, dal menu, da "Informazioni", dal profilo e dai termini d'uso): i testi sono gli ARB `privacy_*` (`lib/l10n/app_*.arb`), che fanno da fonte; questa bozza va tenuta allineata a loro. Versione e data come in `PrivacyPolicyInfo` (`version`, `lastUpdated`). **Manca l'indirizzo web pubblico** (richiesto da App Store Connect e da Play Console): oggi `PrivacyPolicyInfo.publicUrl` è il segnaposto `https://raen.example/privacy` (vedi la checklist).
+> **Nell'app c'è già** (`UiPrivacyPolicy`, dal menu, da "Informazioni", dal profilo e dai termini d'uso): i testi sono gli ARB `privacy_*` (`lib/l10n/app_*.arb`), che fanno da fonte; questa bozza va tenuta allineata a loro. Versione e data come in `PrivacyPolicyInfo` (`version`, `lastUpdated`). **Manca l'indirizzo web pubblico** (richiesto da App Store Connect e da Play Console): oggi `PrivacyPolicyInfo.publicUrl` è il segnaposto `https://lemani.example/privacy` (vedi la checklist).
 
 ---
 

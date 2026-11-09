@@ -146,14 +146,14 @@ import 'features/settings/presentation/providers/pro_settings.dart';
 import 'l10n/generated/app_localizations.dart';
 
 /// Widget radice: registra tutti i provider (uno per feature, dal
-/// datasource al ChangeNotifier) e apre su `UiHome` (`RaenApp`), avvolta da
+/// datasource al ChangeNotifier) e apre su `UiHome` (`LemaniApp`), avvolta da
 /// `CmpMatchGate` così un match può prendere il controllo da qualsiasi punto.
 /// `fakeMode` (letta in `main.dart` prima di costruire l'albero) sceglie i
 /// datasource finti al posto di quelli reali per nearby/encounters/chat/
 /// paywall/safety — le uniche feature che dipendono dal backend `server/`.
 ///
 /// La **demo dichiarata** non passa da qui: ha la sua radice di
-/// composizione, `DemoScope`, che `RaenApp` mette sopra le pagine solo
+/// composizione, `DemoScope`, che `LemaniApp` mette sopra le pagine solo
 /// mentre `ProDemo.isActive` — i provider di questo albero restano quelli
 /// reali, fermi e intatti, e la modalità finta di sviluppo resta separata.
 class App extends StatelessWidget {
@@ -513,7 +513,7 @@ class App extends StatelessWidget {
           ),
         ),
       ],
-      child: const RaenApp(showIntro: true),
+      child: const LemaniApp(showIntro: true),
     );
   }
 }
@@ -524,22 +524,22 @@ class App extends StatelessWidget {
 ///
 /// Demo: con `ProDemo.isActive` il `builder` mette `DemoScope` (banner fisso
 /// + i provider della demo) sopra il `Navigator`, che resta lo stesso (ha
-/// una `GlobalKey`); la home viene ricreata ([_RaenHome], chiave diversa)
+/// una `GlobalKey`); la home viene ricreata ([_LemaniHome], chiave diversa)
 /// perché gli avvisi si riabbonino ai provider del mondo giusto.
 ///
 /// [showIntro] mette sopra la home, all'avvio, l'icona che fa un giro
 /// (`CmpSplashIntro`): la home si costruisce intanto sotto. Solo `App` lo
-/// accende: i test montano `RaenApp` senza (niente attese in più).
-class RaenApp extends StatefulWidget {
-  const RaenApp({super.key, this.showIntro = false});
+/// accende: i test montano `LemaniApp` senza (niente attese in più).
+class LemaniApp extends StatefulWidget {
+  const LemaniApp({super.key, this.showIntro = false});
 
   final bool showIntro;
 
   @override
-  State<RaenApp> createState() => _RaenAppState();
+  State<LemaniApp> createState() => _LemaniAppState();
 }
 
-class _RaenAppState extends State<RaenApp> {
+class _LemaniAppState extends State<LemaniApp> {
   final GlobalKey<NavigatorState> _navigatorKey = GlobalKey();
   late bool _introVisible = widget.showIntro;
 
@@ -570,7 +570,7 @@ class _RaenAppState extends State<RaenApp> {
             ],
           );
         },
-        home: const _RaenHome(),
+        home: const _LemaniHome(),
       ),
     );
   }
@@ -581,8 +581,8 @@ class _RaenAppState extends State<RaenApp> {
 /// chiude da sola seguendo `ProEncounters.activeMatch`. Entrando o uscendo
 /// dalla demo si ricrea tutto (chiave): gli avvisi si abbonano una volta,
 /// e devono farlo ai provider del mondo in cui si è.
-class _RaenHome extends StatelessWidget {
-  const _RaenHome();
+class _LemaniHome extends StatelessWidget {
+  const _LemaniHome();
 
   @override
   Widget build(BuildContext context) {

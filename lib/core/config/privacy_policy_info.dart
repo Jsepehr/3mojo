@@ -57,5 +57,5 @@ class PrivacyPolicyInfo {
 
   /// Indirizzo web stabile dell'informativa pubblicata (richiesto dagli
   /// store). TODO(privacy): l'URL vero.
-  static const publicUrl = 'https://raen.example/privacy';
+  static const publicUrl = 'https://lemani.example/privacy';
 }

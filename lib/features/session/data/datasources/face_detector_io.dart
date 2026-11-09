@@ -16,7 +16,7 @@ import 'package:flutter/services.dart';
 ///
 /// Isolato in un file a parte perché il web non ha questo canale — vedi
 /// l'import condizionale in `face_detection_local_data_source_impl.dart`.
-const _channel = MethodChannel('raen/face_detection');
+const _channel = MethodChannel('lemani/face_detection');
 
 Future<bool> _detectAtPath(String path) async {
   final hasFace = await _channel.invokeMethod<bool>('detectFace', {
@@ -34,7 +34,7 @@ Future<bool> detectFace(
   Uint8List imageBytes, {
   Future<bool> Function(String path)? detectAtPath,
 }) async {
-  final directory = await Directory.systemTemp.createTemp('raen_face_check_');
+  final directory = await Directory.systemTemp.createTemp('lemani_face_check_');
   try {
     final file = File('${directory.path}${Platform.pathSeparator}selfie.jpg');
     await file.writeAsBytes(imageBytes, flush: true);

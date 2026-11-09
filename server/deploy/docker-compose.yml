@@ -3,20 +3,20 @@
 #   cp .env.example .env      # compilare (vedi i commenti nel file)
 #   docker compose up -d --build
 #
-# Rete: il servizio `raen` sta SOLO su una rete interna del compose e non
+# Rete: il servizio `lemani` sta SOLO su una rete interna del compose e non
 # pubblica nessuna porta sull'host; l'unico punto d'ingresso è Caddy (80/443),
-# che termina TLS e inoltra a raen:8080. `raen` deve poter uscire verso
+# che termina TLS e inoltra a lemani:8080. `lemani` deve poter uscire verso
 # Internet (Apple, Google), quindi la rete è un bridge normale, non
 # `internal: true` (che bloccherebbe anche l'uscita).
 
-name: raen
+name: lemani
 
 services:
-  raen:
+  lemani:
     build:
       context: ..
       dockerfile: deploy/Dockerfile
-    image: raen-server:latest
+    image: lemani-server:latest
     restart: unless-stopped
     # Il server ha 5 s per spegnersi in ordine (GracefulShutdown): 10 s di
     # margine prima del SIGKILL.
@@ -27,21 +27,21 @@ services:
     environment:
       # Valori che non si discutono in questo deploy (sovrascrivono .env).
       PORT: "8080"
-      RAEN_ENV: production
-      DATA_DIR: /var/lib/raen/data
-      MODERATION_DIR: /var/lib/raen/moderation
+      LEMANI_ENV: production
+      DATA_DIR: /var/lib/lemani/data
+      MODERATION_DIR: /var/lib/lemani/moderation
       # Caddy è l'unico proxy fidato: il suo indirizzo è fisso (rete sotto).
       TRUSTED_PROXY: 172.28.0.2
     expose:
       - "8080"
     networks:
-      raen_net:
+      lemani_net:
         ipv4_address: 172.28.0.3
     volumes:
       # Stato persistente: sblocchi e transazioni (hash, cifrati) e record di
       # moderazione (cifrati, 30 giorni). Solo questi due.
-      - raen_data:/var/lib/raen/data
-      - raen_moderation:/var/lib/raen/moderation
+      - lemani_data:/var/lib/lemani/data
+      - lemani_moderation:/var/lib/lemani/moderation
       # Credenziali (service account Google, chiave .p8 Apple): in SOLA
       # LETTURA, fuori dall'immagine e dal repository. I percorsi nel .env
       # sono /run/secrets/<file>.
@@ -52,7 +52,9 @@ services:
       resources:
         limits:
           memory: 1536M
-          cpus: "2.0"
+          # Non più dei core della macchina, o Docker non avvia il container
+          # (VPS da 1 vCore: "1.0"; con più core si può alzare).
+          cpus: "1.0"
     read_only: true
     tmpfs:
       - /tmp
@@ -76,21 +78,21 @@ services:
     image: caddy:2
     restart: unless-stopped
     depends_on:
-      raen:
+      lemani:
         condition: service_healthy
     ports:
       - "80:80"
       - "443:443"
       - "443:443/udp"
     environment:
-      RAEN_DOMAIN: ${RAEN_DOMAIN:?imposta RAEN_DOMAIN nel .env}
+      LEMANI_DOMAIN: ${LEMANI_DOMAIN:?imposta LEMANI_DOMAIN nel .env}
       ACME_EMAIL: ${ACME_EMAIL:?imposta ACME_EMAIL nel .env}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
       - caddy_config:/config
     networks:
-      raen_net:
+      lemani_net:
         ipv4_address: 172.28.0.2
     cap_drop:
       - ALL
@@ -105,14 +107,14 @@ services:
         max-file: "3"
 
 networks:
-  raen_net:
+  lemani_net:
     driver: bridge
     ipam:
       config:
         - subnet: 172.28.0.0/24
 
 volumes:
-  raen_data:
-  raen_moderation:
+  lemani_data:
+  lemani_moderation:
   caddy_data:
   caddy_config:

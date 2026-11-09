@@ -4,7 +4,7 @@ Server Dart Frog in un container, dietro Caddy che termina TLS. Tutto con
 Docker Compose, su una macchina Linux con un dominio che punta a lei.
 
 ```
-Internet ──443──▶ Caddy (172.28.0.2) ──8080──▶ raen (172.28.0.3)
+Internet ──443──▶ Caddy (172.28.0.2) ──8080──▶ lemani (172.28.0.3)
                   TLS, body ≤ 64 KB,          nessuna porta pubblicata
                   nessun access log           volumi: data, moderation
 ```
@@ -14,7 +14,7 @@ File di questa cartella:
 | File | A cosa serve |
 |---|---|
 | `Dockerfile` | Immagine del server (build da `server/`, `dart_frog build` + `dart compile exe`, Debian slim con le CA di sistema). |
-| `docker-compose.yml` | `raen` (rete interna, nessuna porta pubblicata, limite di memoria, restart, volumi, `secrets/` in sola lettura) e `caddy`. |
+| `docker-compose.yml` | `lemani` (rete interna, nessuna porta pubblicata, limite di memoria, restart, volumi, `secrets/` in sola lettura) e `caddy`. |
 | `Caddyfile` | `reverse_proxy` con `stream_close_delay`, `request_body max_size 64KB`, **nessun access log**, `/metrics` e `/debug` non esposti. |
 | `.env.example` | Tutte le variabili, obbligatorie / consigliate / opzionali, **senza** valori segreti. |
 
@@ -59,36 +59,36 @@ docker compose build
 docker compose up -d
 
 # 3. Verifica
-docker compose ps                                  # raen e caddy "healthy/running"
-docker compose logs raen | head -30                # righe JSON: server.started, payments.mode...
-curl -fsS https://$RAEN_DOMAIN/                    # {"service":"3mojo","status":"ok"}
-docker compose exec raen curl -fsS http://127.0.0.1:8080/metrics   # contatori
+docker compose ps                                  # lemani e caddy "healthy/running"
+docker compose logs lemani | head -30                # righe JSON: server.started, payments.mode...
+curl -fsS https://$LEMANI_DOMAIN/                    # {"service":"3mojo","status":"ok"}
+docker compose exec lemani curl -fsS http://127.0.0.1:8080/metrics   # contatori
 ```
 
-Con `RAEN_ENV=production` (fissato dal compose) il server **non parte** se manca
+Con `LEMANI_ENV=production` (fissato dal compose) il server **non parte** se manca
 una difesa: `PAYMENTS_MODE=real`, `MODERATION_KEY` valida, `ADMIN_TOKEN` ≥ 32
 caratteri, `PAYMENTS_TRANSACTION_HASH_KEY` fissa, e nessuno tra
 `DEBUG_ENDPOINTS_TOKEN`, `ADMIN_ALLOW_INSECURE_HTTP`, `ATTESTATION_ALLOW_FAKE`.
-Se `docker compose ps` mostra `raen` che si riavvia in loop, `docker compose logs
-raen` dice quale controllo è fallito.
+Se `docker compose ps` mostra `lemani` che si riavvia in loop, `docker compose logs
+lemani` dice quale controllo è fallito.
 
-Poi, nell'app: `--dart-define=API_BASE_URL=https://$RAEN_DOMAIN` (e le altre
+Poi, nell'app: `--dart-define=API_BASE_URL=https://$LEMANI_DOMAIN` (e le altre
 define in `lib/core/config/`).
 
 ### Notifiche degli store
 
 - Apple: App Store Connect → URL delle notifiche (versione 2):
-  `https://$RAEN_DOMAIN/paywall/notifications/apple`.
+  `https://$LEMANI_DOMAIN/paywall/notifications/apple`.
 - Google: sottoscrizione push di Pub/Sub verso
-  `https://$RAEN_DOMAIN/paywall/notifications/google?token=<GOOGLE_RTDN_TOKEN>`.
+  `https://$LEMANI_DOMAIN/paywall/notifications/google?token=<GOOGLE_RTDN_TOKEN>`.
   Per questo Caddy **non scrive access log**: il token è nell'URL.
 
 ## 3. Cosa si conserva, dove
 
 | Volume | Contenuto | Durata | Backup |
 |---|---|---|---|
-| `raen_data` (`DATA_DIR`) | `unlocks.state`: SHA-256 dei token di sblocco (2 ore) e HMAC delle transazioni (8 giorni), cifrato, `600`. Nessun dato personale. | 2 ore / 8 giorni | Utile, non critico: senza, un riavvio fa perdere gli sblocchi in corso e riapre il doppio riscatto Apple per le transazioni più giovani di 7 giorni. |
-| `raen_moderation` (`MODERATION_DIR`) | Record di moderazione cifrati (selfie segnalato, motivi). | 30 giorni | Solo con la `MODERATION_KEY` (tenuta altrove): senza, i file non si leggono. |
+| `lemani_data` (`DATA_DIR`) | `unlocks.state`: SHA-256 dei token di sblocco (2 ore) e HMAC delle transazioni (8 giorni), cifrato, `600`. Nessun dato personale. | 2 ore / 8 giorni | Utile, non critico: senza, un riavvio fa perdere gli sblocchi in corso e riapre il doppio riscatto Apple per le transazioni più giovani di 7 giorni. |
+| `lemani_moderation` (`MODERATION_DIR`) | Record di moderazione cifrati (selfie segnalato, motivi). | 30 giorni | Solo con la `MODERATION_KEY` (tenuta altrove): senza, i file non si leggono. |
 
 Tutto il resto (sessioni, posizioni, chat inoltrata, richieste, blocchi) è in
 RAM e sparisce a ogni riavvio, per progetto.
@@ -110,21 +110,21 @@ Prima (di giorno, senza fermare nulla):
 
 ```
 cd server && git pull
-docker tag raen-server:latest raen-server:previous        # per il rollback
+docker tag lemani-server:latest lemani-server:previous        # per il rollback
 cd deploy
-docker compose build raen                                  # l'immagine nuova, il vecchio gira ancora
+docker compose build lemani                                  # l'immagine nuova, il vecchio gira ancora
 ```
 
 Nella finestra notturna:
 
 ```
-docker compose up -d --no-deps raen
+docker compose up -d --no-deps lemani
 # Compose manda SIGTERM al vecchio container: niente nuove connessioni,
 # sessionClosed/serverRestart ai client, socket chiusi con 1012, salvataggio
 # dello stato, uscita entro ~5 s (stop_grace_period 10 s); parte il nuovo.
 docker compose ps
-docker compose logs --since 2m raen        # shutdown.done (vecchio), state.restored + server.started (nuovo)
-docker compose exec raen curl -fsS http://127.0.0.1:8080/metrics
+docker compose logs --since 2m lemani        # shutdown.done (vecchio), state.restored + server.started (nuovo)
+docker compose exec lemani curl -fsS http://127.0.0.1:8080/metrics
 ```
 
 Controlli dopo il deploy:
@@ -137,8 +137,8 @@ Controlli dopo il deploy:
 **Rollback**:
 
 ```
-docker tag raen-server:previous raen-server:latest
-docker compose up -d --no-deps raen
+docker tag lemani-server:previous lemani-server:latest
+docker compose up -d --no-deps lemani
 ```
 
 Se la nuova versione **cambia il protocollo** (`ProtocolPolicy.currentVersion`
@@ -167,10 +167,10 @@ rifatti:
 ## 6. Comandi utili
 
 ```
-docker compose logs -f raen                     # log JSON, una riga per evento, senza IP/token
-docker compose logs raen | grep '"level":"error"'
-docker compose exec raen curl -s http://127.0.0.1:8080/metrics | python3 -m json.tool
+docker compose logs -f lemani                     # log JSON, una riga per evento, senza IP/token
+docker compose logs lemani | grep '"level":"error"'
+docker compose exec lemani curl -s http://127.0.0.1:8080/metrics | python3 -m json.tool
 curl -H "Authorization: Bearer $METRICS_TOKEN" http://172.28.0.3:8080/metrics   # da un altro container sulla rete
-docker compose restart raen                      # riavvio ordinato (come un deploy)
+docker compose restart lemani                      # riavvio ordinato (come un deploy)
 docker compose down                              # ferma tutto (i volumi restano)
 ```

@@ -43,7 +43,7 @@ class AttestationConfig {
 
   /// Prefisso del token finto: lo stesso di `FakeAttestationVerifier` sul
   /// server. Non è un segreto.
-  static const String fakeTokenPrefix = 'raen-fake-attestation:';
+  static const String fakeTokenPrefix = 'lemani-fake-attestation:';
 
   /// La regola di scelta, separata per poterla provare: il finto **solo**
   /// in debug e solo se non si è chiesto il nativo.

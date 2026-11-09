@@ -11,7 +11,7 @@ Matcher _rejected(ReceiptRejection reason) => throwsA(
 
 const _claim = PurchaseClaim(
   platform: StorePlatform.android,
-  productId: 'raen.unlock_2h',
+  productId: 'lemani.unlock_2h',
   receipt: 'purchase-token-abc',
   transactionId: 'GPA.1234-5678-9012-34567',
 );
@@ -21,7 +21,7 @@ Map<String, dynamic> _purchase({
   int purchaseState = 0,
   int consumptionState = 0,
   String orderId = 'GPA.1234-5678-9012-34567',
-  String? productId = 'raen.unlock_2h',
+  String? productId = 'lemani.unlock_2h',
 }) => {
   'kind': 'androidpublisher#productPurchase',
   'purchaseTimeMillis': '1793000000000',
@@ -64,14 +64,14 @@ void main() {
       await verifier.finalize(verified);
 
       expect(verified.transactionKey, 'purchase-token-abc');
-      expect(verified.productId, 'raen.unlock_2h');
+      expect(verified.productId, 'lemani.unlock_2h');
       expect(
         verified.purchasedAt,
         DateTime.fromMillisecondsSinceEpoch(1793000000000, isUtc: true),
       );
       expect(verified.alreadyConsumed, isFalse);
       expect(verified.storeEnforcesSingleUse, isTrue);
-      expect(api.consumed, ['raen.unlock_2h/purchase-token-abc']);
+      expect(api.consumed, ['lemani.unlock_2h/purchase-token-abc']);
     });
 
     test('canceled or pending purchases are not paid', () async {
@@ -103,9 +103,9 @@ void main() {
         _rejected(ReceiptRejection.transactionMismatch),
       );
       final verified = await GooglePlayReceiptVerifier(
-        api: _FakeApi(_purchase(productId: 'raen.something_else')),
+        api: _FakeApi(_purchase(productId: 'lemani.something_else')),
       ).verify(_claim);
-      expect(verified.productId, 'raen.something_else');
+      expect(verified.productId, 'lemani.something_else');
     });
 
     test('a response without the purchase time is invalid', () async {
@@ -120,7 +120,7 @@ void main() {
 
   group('GooglePlayApiImpl', () {
     GooglePlayApiImpl api(http.Client client) => GooglePlayApiImpl(
-      packageName: 'it.ameol.raen',
+      packageName: 'com.lemani.app',
       serviceAccountJson: '{}',
       clientFactory: () async => client,
     );
@@ -138,16 +138,16 @@ void main() {
         });
 
         await api(client).getProductPurchase(
-          productId: 'raen.unlock_2h',
+          productId: 'lemani.unlock_2h',
           purchaseToken: 'tok/en',
         );
         await api(
           client,
-        ).consume(productId: 'raen.unlock_2h', purchaseToken: 'tok/en');
+        ).consume(productId: 'lemani.unlock_2h', purchaseToken: 'tok/en');
 
         const base =
             'https://androidpublisher.googleapis.com/androidpublisher/v3/'
-            'applications/it.ameol.raen/purchases/products/raen.unlock_2h/'
+            'applications/com.lemani.app/purchases/products/lemani.unlock_2h/'
             'tokens/tok%2Fen';
         expect(calls, ['GET $base', 'POST $base:consume']);
       },
@@ -180,7 +180,7 @@ void main() {
     test('a service account that cannot authenticate is a configuration '
         'error', () async {
       final broken = GooglePlayApiImpl(
-        packageName: 'it.ameol.raen',
+        packageName: 'com.lemani.app',
         serviceAccountJson: '{}',
         clientFactory: () async => throw ArgumentError('bad key'),
       );

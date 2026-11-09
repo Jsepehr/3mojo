@@ -21,8 +21,8 @@ AppleStoreSettings _settings(
   TestAppleChain chain, {
   AppleEnvironment environment = AppleEnvironment.sandbox,
 }) => AppleStoreSettings(
-  bundleId: 'it.ameol.raen',
-  productId: 'raen.unlock_2h',
+  bundleId: 'com.lemani.app',
+  productId: 'lemani.unlock_2h',
   environment: environment,
   trustedRoots: [chain.root],
 );
@@ -32,7 +32,7 @@ PurchaseClaim _claim(
   String transactionId = '2000000123456789',
 }) => PurchaseClaim(
   platform: StorePlatform.ios,
-  productId: 'raen.unlock_2h',
+  productId: 'lemani.unlock_2h',
   receipt: receipt,
   transactionId: transactionId,
 );
@@ -54,7 +54,7 @@ void main() {
 
       expect(verified.platform, StorePlatform.ios);
       expect(verified.transactionKey, '2000000123456789');
-      expect(verified.productId, 'raen.unlock_2h');
+      expect(verified.productId, 'lemani.unlock_2h');
       expect(verified.purchasedAt, purchasedAt);
       expect(verified.storeEnforcesSingleUse, isFalse);
     });
@@ -163,7 +163,7 @@ void main() {
         keyId: credentials.keyId,
         privateKeyPem: apiKey.toPkcs8Pem(),
       ),
-      bundleId: 'it.ameol.raen',
+      bundleId: 'com.lemani.app',
       environment: environment,
       client: client,
       now: () => DateTime.utc(2026, 10, 23, 12),
@@ -187,7 +187,7 @@ void main() {
       final payload = decode(parts[1]);
       expect(payload['iss'], 'issuer-uuid');
       expect(payload['aud'], 'appstoreconnect-v1');
-      expect(payload['bid'], 'it.ameol.raen');
+      expect(payload['bid'], 'com.lemani.app');
       expect((payload['exp'] as int) - (payload['iat'] as int), 300);
       final publicKey = EcPublicKey(EcCurve.p256, apiKey.publicPoint);
       expect(

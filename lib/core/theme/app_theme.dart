@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import 'raen_colors.dart';
+import 'lemani_colors.dart';
 
 /// Temi Material 3 per tutta l'app, chiaro e scuro — l'app segue il tema
 /// scelto nel menu (chiaro o scuro; di default quello chiaro — non segue
 /// il tema di sistema, vedi `SettingsLocalDataSourceImpl.getThemeMode`).
 ///
 /// Colori presi dall'icona: blu del segnaposto `#0236B3` come primario,
-/// rosso del cuore come accento raro (in `RaenColors`, non nel
+/// rosso del cuore come accento raro (in `LemaniColors`, non nel
 /// `ColorScheme`), bianco. Il `ColorScheme` è scritto a mano e non generato
 /// con `fromSeed`, che sposterebbe il blu verso un indaco spento.
 /// Ogni coppia testo/sfondo rispetta WCAG AA (≥ 4.5:1, ≥ 3:1 per bordi e icone).
@@ -33,7 +33,7 @@ class AppTheme {
     secondaryContainer: Color(0xFFE1E6F4),
     onSecondaryContainer: Color(0xFF10162B),
     // Terziario = blu profondo, non il rosso: se un componente lo usa resta
-    // tutto nel blu del brand (il rosso del cuore vive in RaenColors).
+    // tutto nel blu del brand (il rosso del cuore vive in LemaniColors).
     tertiary: Color(0xFF001F70),
     onTertiary: Color(0xFFFFFFFF),
     tertiaryContainer: Color(0xFFDDE4FF),
@@ -103,30 +103,30 @@ class AppTheme {
     surfaceTint: Color(0xFFB4C5FF),
   );
 
-  static ThemeData get light => _build(_lightScheme, RaenColors.light);
+  static ThemeData get light => _build(_lightScheme, LemaniColors.light);
 
-  static ThemeData get dark => _build(_darkScheme, RaenColors.dark);
+  static ThemeData get dark => _build(_darkScheme, LemaniColors.dark);
 
   /// Variante "hero" per la home offline: sfondo blu pieno del brand,
   /// testi e radar bianchi, Start come pillola bianca con testo blu.
   /// I widget restano gli stessi — cambiano solo i ruoli del tema
   /// (primary diventa il bianco, surface il blu).
   static ThemeData hero(ThemeData base) {
-    final raen = base.extension<RaenColors>()!;
+    final lemani = base.extension<LemaniColors>()!;
     final colorScheme = base.colorScheme.copyWith(
-      primary: raen.onHero,
-      onPrimary: raen.hero,
-      surface: raen.hero,
-      onSurface: raen.onHero,
-      onSurfaceVariant: raen.onHeroVariant,
+      primary: lemani.onHero,
+      onPrimary: lemani.hero,
+      surface: lemani.hero,
+      onSurface: lemani.onHero,
+      onSurfaceVariant: lemani.onHeroVariant,
     );
     return base.copyWith(
       colorScheme: colorScheme,
-      scaffoldBackgroundColor: raen.hero,
+      scaffoldBackgroundColor: lemani.hero,
       textTheme: _textTheme(colorScheme),
       appBarTheme: base.appBarTheme.copyWith(
         backgroundColor: Colors.transparent,
-        foregroundColor: raen.onHero,
+        foregroundColor: lemani.onHero,
         systemOverlayStyle: SystemUiOverlayStyle.light,
       ),
     );
@@ -160,7 +160,7 @@ class AppTheme {
     );
   }
 
-  static ThemeData _build(ColorScheme colorScheme, RaenColors raen) {
+  static ThemeData _build(ColorScheme colorScheme, LemaniColors lemani) {
     final textTheme = _textTheme(colorScheme);
     const pill = StadiumBorder();
     const buttonSize = Size(64, 52);
@@ -177,7 +177,7 @@ class AppTheme {
       fontFamily: fontFamily,
       textTheme: textTheme,
       scaffoldBackgroundColor: colorScheme.surface,
-      extensions: [raen],
+      extensions: [lemani],
       appBarTheme: AppBarTheme(
         backgroundColor: colorScheme.surface,
         foregroundColor: colorScheme.onSurface,
@@ -225,8 +225,8 @@ class AppTheme {
       // Il Badge di Material usa `error` di default: qui le richieste in
       // arrivo sono una buona notizia, quindi rosso-cuore, non rosso-errore.
       badgeTheme: BadgeThemeData(
-        backgroundColor: raen.heart,
-        textColor: raen.onHeart,
+        backgroundColor: lemani.heart,
+        textColor: lemani.onHeart,
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,

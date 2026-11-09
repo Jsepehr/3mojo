@@ -38,7 +38,7 @@ import 'package:threemojo_server/src/rate_limiters.dart';
 ///   (`invalidReceipt`, `wrongProduct`, `wrongApp`, `wrongEnvironment`,
 ///   `notPurchased`, `refunded`, `tooOld`, `transactionMismatch`);
 /// - 413 `{"code": "bodyTooLarge"}` — corpo oltre 64 KB;
-/// - 426 `{"code": "updateRequired"}` — l'header `X-Raen-Protocol` dichiara
+/// - 426 `{"code": "updateRequired"}` — l'header `X-Lemani-Protocol` dichiara
 ///   un protocollo troppo vecchio (`ProtocolPolicy`);
 /// - 429 troppe richieste dallo stesso IP;
 /// - 502 `{"code": "storeUnavailable"}` — il negozio non risponde, riprovare;

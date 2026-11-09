@@ -50,7 +50,7 @@ class ProtocolPolicy {
   static const closeCodeUpdateRequired = 4012;
 
   /// Header con cui i client dichiarano la versione sulle rotte HTTP.
-  static const httpHeader = 'x-raen-protocol';
+  static const httpHeader = 'x-lemani-protocol';
 
   final int current;
   final int minimum;

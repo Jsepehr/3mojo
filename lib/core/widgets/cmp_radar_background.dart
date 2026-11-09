@@ -4,7 +4,7 @@ import 'dart:ui' show lerpDouble;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
-import '/core/theme/raen_colors.dart';
+import '/core/theme/lemani_colors.dart';
 
 /// Sfondo decorativo "radar", solo effetto visivo: usato sia offline
 /// (schermata Start, tema hero) che online (attesa in "Vicinanze", sotto il
@@ -16,7 +16,7 @@ import '/core/theme/raen_colors.dart';
 /// - onde che partono dal centro a intervalli irregolari, rallentano
 ///   allontanandosi (easing non lineare) e si assottigliano mentre svaniscono,
 ///   ognuna con una scia morbida dietro il fronte;
-/// - pochi cuoricini (rosso-cuore di `RaenColors`, dentro il disco bianco
+/// - pochi cuoricini (rosso-cuore di `LemaniColors`, dentro il disco bianco
 ///   quando il rosso sullo sfondo non si leggerebbe, come nell'icona),
 ///   segnaposti (`primary`) ed emoji (quelle di [emojis]: chi usa il widget
 ///   passa quelle delle proposte d'incontro, `core/` non le conosce) che compaiono e spariscono con dissolvenze di
@@ -86,15 +86,15 @@ class _CmpRadarBackgroundState extends State<CmpRadarBackground>
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-    final raen =
-        theme.extension<RaenColors>() ??
+    final lemani =
+        theme.extension<LemaniColors>() ??
         (colorScheme.brightness == Brightness.dark
-            ? RaenColors.dark
-            : RaenColors.light);
+            ? LemaniColors.dark
+            : LemaniColors.light);
     // Sul blu pieno della home offline il rosso non si legge (2.1:1): lì il
     // cuore va nel disco bianco, come nell'icona.
     final heartReadsOnSurface =
-        _contrastRatio(raen.heart, colorScheme.surface) >= 3;
+        _contrastRatio(lemani.heart, colorScheme.surface) >= 3;
 
     return RepaintBoundary(
       child: CustomPaint(
@@ -102,8 +102,8 @@ class _CmpRadarBackgroundState extends State<CmpRadarBackground>
           scene: _scene,
           ringColor: colorScheme.primary,
           pinColor: colorScheme.primary,
-          heartColor: heartReadsOnSurface ? raen.heart : raen.onHeartDisc,
-          heartDiscColor: heartReadsOnSurface ? null : raen.heartDisc,
+          heartColor: heartReadsOnSurface ? lemani.heart : lemani.onHeartDisc,
+          heartDiscColor: heartReadsOnSurface ? null : lemani.heartDisc,
         ),
       ),
     );

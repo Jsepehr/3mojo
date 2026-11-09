@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '/core/demo/demo_mode.dart';
-import '/core/theme/raen_colors.dart';
+import '/core/theme/lemani_colors.dart';
 import '/core/utils/photo_data_uri.dart';
 import '/core/widgets/cmp_demo_badge.dart';
 import '/core/widgets/cmp_photo.dart';
@@ -69,7 +69,7 @@ class CmpOutgoingRequestTile extends StatelessWidget {
     EncounterRequestStatus status,
   ) {
     final colorScheme = Theme.of(context).colorScheme;
-    final raen = RaenColors.of(context);
+    final lemani = LemaniColors.of(context);
 
     CmpStatusChip closed(String label) => CmpStatusChip(
       label: label,
@@ -90,9 +90,9 @@ class CmpOutgoingRequestTile extends StatelessWidget {
         return CmpStatusChip(
           label: l10n.accepted,
           icon: Icons.favorite,
-          iconColor: raen.heart,
-          background: raen.heartContainer,
-          foreground: raen.onHeartContainer,
+          iconColor: lemani.heart,
+          background: lemani.heartContainer,
+          foreground: lemani.onHeartContainer,
         );
       case EncounterRequestStatus.declined:
         return closed(l10n.declined);

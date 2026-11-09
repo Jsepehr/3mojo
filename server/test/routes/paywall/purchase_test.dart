@@ -105,7 +105,7 @@ void main() {
     test('a forged or wrong-product receipt is 422 with the reason', () async {
       final purchase = await _fakePurchase('route-tx-3');
       final forged = {...purchase, 'receipt': '${purchase['receipt']}x'};
-      final wrongProduct = {...purchase, 'productId': 'raen.other'};
+      final wrongProduct = {...purchase, 'productId': 'lemani.other'};
 
       final forgedResponse = await _post(forged);
       final wrongResponse = await _post(wrongProduct);
@@ -122,7 +122,7 @@ void main() {
         for (final platform in ['ios', 'android']) {
           final response = await _post({
             'platform': platform,
-            'productId': 'raen.unlock_2h',
+            'productId': 'lemani.unlock_2h',
             'receipt': 'anything',
             'transactionId': '1',
           });

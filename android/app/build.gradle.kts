@@ -117,14 +117,14 @@ flutter {
 }
 
 dependencies {
-    // Orientamento EXIF del selfie per il canale `raen/face_detection`
+    // Orientamento EXIF del selfie per il canale `lemani/face_detection`
     // (FaceDetectionChannel.kt, che usa `android.media.FaceDetector` del
     // sistema: niente librerie di rilevamento, niente rete). È la stessa
     // versione che image_picker_android porta già nell'APK: dichiararla qui
     // la rende solo visibile al codice dell'app, non aggiunge nulla.
     implementation("androidx.exifinterface:exifinterface:1.4.2")
 
-    // Verifica del dispositivo per il canale `raen/attestation`
+    // Verifica del dispositivo per il canale `lemani/attestation`
     // (AttestationChannel.kt): Play Integrity API, Standard request. Usata
     // solo se il server la chiede (`ATTESTATION_MODE=log|enforce`).
     //

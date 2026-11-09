@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 /// `labelLarge`. Una sola forma per tutti gli stati brevi dell'app
 /// (probabilità d'incontro, "Richiesta inviata", stato di una richiesta):
 /// cambiano solo i colori, che sceglie chi la usa dal tema o da
-/// `RaenColors` — qui nessun colore è deciso.
+/// `LemaniColors` — qui nessun colore è deciso.
 ///
 /// Con [outlined] il fondo è trasparente e c'è un bordo ([borderColor], di
 /// default `outline`): neutro per gli stati "chiusi" (rifiutata, finita),

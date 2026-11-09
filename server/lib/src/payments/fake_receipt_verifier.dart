@@ -23,11 +23,11 @@ class FakeReceiptVerifier implements ReceiptVerifier {
   static const prefix = 'fake-store-v1';
 
   /// Lo stesso di `StoreConfig.fakeUnlockProductId` nell'app.
-  static const productId = 'raen.fake.unlock_2h';
+  static const productId = 'lemani.fake.unlock_2h';
 
   /// Lo stesso di `StoreConfig.fakeStoreSigningKey` nell'app: **non** è un
   /// segreto.
-  static const signingKey = 'raen-fake-store-not-a-real-payment';
+  static const signingKey = 'lemani-fake-store-not-a-real-payment';
 
   @override
   StorePlatform get platform => StorePlatform.fake;

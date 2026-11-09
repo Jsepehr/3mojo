@@ -8,7 +8,7 @@ import 'package:threemojo_app/core/attestation/attestation_data_source_impl.dart
 import 'package:threemojo_app/core/attestation/device_attestation.dart';
 import 'package:threemojo_app/core/errors/exceptions.dart';
 
-const _channel = MethodChannel('raen/attestation-test');
+const _channel = MethodChannel('lemani/attestation-test');
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

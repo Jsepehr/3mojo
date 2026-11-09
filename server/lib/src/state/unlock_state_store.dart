@@ -93,7 +93,7 @@ class UnlockStateStore {
   static const _magic = [0x52, 0x55, 0x53, 0x31]; // "RUS1"
   static const _nonceLength = 12;
   static const _macLength = 16;
-  static const _keyLabel = 'raen-unlock-state-file-v1';
+  static const _keyLabel = 'lemani-unlock-state-file-v1';
 
   final Directory directory;
   final List<int> _rootKey;

@@ -238,8 +238,8 @@ class TestAppleChain {
 /// Una transazione consumabile come quelle dell'App Store.
 Map<String, Object?> appleTransaction({
   String transactionId = '2000000123456789',
-  String bundleId = 'it.ameol.raen',
-  String productId = 'raen.unlock_2h',
+  String bundleId = 'com.lemani.app',
+  String productId = 'lemani.unlock_2h',
   String environment = 'Sandbox',
   String type = 'Consumable',
   DateTime? purchaseDate,

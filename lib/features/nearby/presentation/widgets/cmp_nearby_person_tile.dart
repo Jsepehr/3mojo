@@ -3,7 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 
 import '/core/demo/demo_mode.dart';
-import '/core/theme/raen_colors.dart';
+import '/core/theme/lemani_colors.dart';
 import '/core/utils/photo_data_uri.dart';
 import '/core/widgets/cmp_demo_badge.dart';
 import '/core/widgets/cmp_photo.dart';
@@ -152,16 +152,16 @@ class _RequestChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final colorScheme = Theme.of(context).colorScheme;
-    final raen = RaenColors.of(context);
+    final lemani = LemaniColors.of(context);
 
     return switch (state) {
       CmpNearbyRequestState.received => CmpStatusChip(
         label: l10n.wants_to_meet_you,
         icon: Icons.favorite,
-        iconColor: raen.heart,
+        iconColor: lemani.heart,
         foreground: colorScheme.onSurface,
         outlined: true,
-        borderColor: raen.heart,
+        borderColor: lemani.heart,
       ),
       _ => CmpStatusChip(
         label: l10n.request_sent,
@@ -186,7 +186,7 @@ class _MeetingChanceChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    final raen = RaenColors.of(context);
+    final lemani = LemaniColors.of(context);
 
     final (background, foreground, icon, iconColor) = switch (chance) {
       MeetingChance.low => (
@@ -202,10 +202,10 @@ class _MeetingChanceChip extends StatelessWidget {
         colorScheme.onPrimaryContainer,
       ),
       MeetingChance.high => (
-        raen.heartContainer,
-        raen.onHeartContainer,
+        lemani.heartContainer,
+        lemani.onHeartContainer,
         Icons.favorite,
-        raen.heart,
+        lemani.heart,
       ),
     };
 
@@ -245,7 +245,7 @@ class _Photo extends StatelessWidget {
     final image = CmpPhoto(image: photo, size: 96);
     if (!isLocked) return image;
 
-    final raen = RaenColors.of(context);
+    final lemani = LemaniColors.of(context);
     return Stack(
       alignment: Alignment.center,
       children: [
@@ -255,9 +255,9 @@ class _Photo extends StatelessWidget {
         ),
         Icon(
           Icons.lock,
-          color: raen.onPhoto,
+          color: lemani.onPhoto,
           size: 28,
-          shadows: [Shadow(color: raen.photoScrim, blurRadius: 6)],
+          shadows: [Shadow(color: lemani.photoScrim, blurRadius: 6)],
         ),
       ],
     );

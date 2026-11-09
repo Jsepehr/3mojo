@@ -27,7 +27,7 @@ import 'package:threemojo_server/src/session_lifecycle.dart';
 /// - Con una sola delle due, si rifiuta di partire: una configurazione TLS a
 ///   metà non deve ricadere in silenzio sul chiaro.
 ///
-/// **Fail closed** (`ServerEnvironment`): con `RAEN_ENV=production` il
+/// **Fail closed** (`ServerEnvironment`): con `LEMANI_ENV=production` il
 /// server non parte se manca una difesa (pagamenti non `real`,
 /// `MODERATION_KEY`, `ADMIN_TOKEN` di almeno 32 caratteri,
 /// `PAYMENTS_TRANSACTION_HASH_KEY` fissa) o è accesa una porta da sviluppo

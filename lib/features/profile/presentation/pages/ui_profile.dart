@@ -348,7 +348,7 @@ class _UiProfileState extends State<UiProfile> {
                 contentPadding: EdgeInsets.zero,
                 controlAffinity: ListTileControlAffinity.leading,
                 title: Text(
-                  l10n.i_agree_that_raen_uses_my_gender_and_who_i_want_to_meet,
+                  l10n.i_agree_that_lemani_uses_my_gender_and_who_i_want_to_meet,
                   style: theme.textTheme.bodyMedium,
                 ),
                 value: _sensitiveDataConsent,

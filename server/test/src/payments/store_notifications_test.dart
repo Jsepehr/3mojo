@@ -46,8 +46,8 @@ void main() {
         StorePlatform.android: _AcceptAll(StorePlatform.android),
       },
       productIds: {
-        StorePlatform.ios: 'raen.unlock_2h',
-        StorePlatform.android: 'raen.unlock_2h',
+        StorePlatform.ios: 'lemani.unlock_2h',
+        StorePlatform.android: 'lemani.unlock_2h',
       },
       registry: RedeemedTransactions(),
       paywallStore: paywall,
@@ -58,7 +58,7 @@ void main() {
       (await service.redeem(
         PurchaseClaim(
           platform: platform,
-          productId: 'raen.unlock_2h',
+          productId: 'lemani.unlock_2h',
           receipt: key,
           transactionId: '',
         ),
@@ -70,8 +70,8 @@ void main() {
     setUp(() {
       handler = AppleNotificationHandler(
         settings: AppleStoreSettings(
-          bundleId: 'it.ameol.raen',
-          productId: 'raen.unlock_2h',
+          bundleId: 'com.lemani.app',
+          productId: 'lemani.unlock_2h',
           environment: AppleEnvironment.sandbox,
           trustedRoots: [chain.root],
         ),
@@ -86,7 +86,7 @@ void main() {
         'notificationUUID': 'uuid',
         'version': '2.0',
         'data': {
-          'bundleId': 'it.ameol.raen',
+          'bundleId': 'com.lemani.app',
           'environment': 'Sandbox',
           'signedTransactionInfo': chain.signJws(
             appleTransaction(
@@ -129,7 +129,7 @@ void main() {
         await handler.handle({
           'signedPayload': forged.signJws({
             'notificationType': 'REFUND',
-            'data': {'bundleId': 'it.ameol.raen', 'environment': 'Sandbox'},
+            'data': {'bundleId': 'com.lemani.app', 'environment': 'Sandbox'},
           }),
         }),
         NotificationOutcome.invalid,
@@ -145,8 +145,8 @@ void main() {
     setUp(() {
       handler = GoogleNotificationHandler(
         settings: const GooglePlaySettings(
-          packageName: 'it.ameol.raen',
-          productId: 'raen.unlock_2h',
+          packageName: 'com.lemani.app',
+          productId: 'lemani.unlock_2h',
           serviceAccountJson: '{}',
           rtdnToken: 'secret-secret-secret-secret-secret',
         ),
@@ -170,7 +170,7 @@ void main() {
         expect(
           await handler.handle(
             push({
-              'packageName': 'it.ameol.raen',
+              'packageName': 'com.lemani.app',
               'voidedPurchaseNotification': {
                 'purchaseToken': 'purchase-token-1',
                 'orderId': 'GPA.1',
@@ -188,7 +188,7 @@ void main() {
     test('a test notification is fine, another package is invalid', () async {
       expect(
         await handler.handle(
-          push({'packageName': 'it.ameol.raen', 'testNotification': {}}),
+          push({'packageName': 'com.lemani.app', 'testNotification': {}}),
         ),
         NotificationOutcome.ignored,
       );

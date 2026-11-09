@@ -5,7 +5,7 @@ import 'package:provider/provider.dart';
 
 import '/core/demo/demo_mode.dart';
 import '/core/errors/failures.dart';
-import '/core/theme/raen_colors.dart';
+import '/core/theme/lemani_colors.dart';
 import '/core/utils/photo_data_uri.dart';
 import '/core/widgets/cmp_demo_badge.dart';
 import '/core/widgets/cmp_end_button.dart';
@@ -380,7 +380,7 @@ class _MatchPhoto extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final raen = RaenColors.of(context);
+    final lemani = LemaniColors.of(context);
 
     return Stack(
       clipBehavior: Clip.none,
@@ -391,12 +391,12 @@ class _MatchPhoto extends StatelessWidget {
           bottom: -6,
           child: DecoratedBox(
             decoration: BoxDecoration(
-              color: raen.heartDisc,
+              color: lemani.heartDisc,
               shape: BoxShape.circle,
             ),
             child: Padding(
               padding: const EdgeInsets.all(3),
-              child: Icon(Icons.favorite, size: 14, color: raen.onHeartDisc),
+              child: Icon(Icons.favorite, size: 14, color: lemani.onHeartDisc),
             ),
           ),
         ),
@@ -550,12 +550,12 @@ class _PhotoPair extends StatelessWidget {
   }
 
   Widget _heart(BuildContext context) {
-    final raen = RaenColors.of(context);
+    final lemani = LemaniColors.of(context);
     final colorScheme = Theme.of(context).colorScheme;
 
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: raen.heartDisc,
+        color: lemani.heartDisc,
         shape: BoxShape.circle,
         border: Border.all(color: colorScheme.surfaceContainerLow, width: 3),
         boxShadow: [
@@ -568,7 +568,7 @@ class _PhotoPair extends StatelessWidget {
       ),
       child: Padding(
         padding: const EdgeInsets.all(8),
-        child: Icon(Icons.favorite, size: 22, color: raen.onHeartDisc),
+        child: Icon(Icons.favorite, size: 22, color: lemani.onHeartDisc),
       ),
     );
   }

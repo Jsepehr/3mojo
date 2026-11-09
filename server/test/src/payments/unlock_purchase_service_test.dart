@@ -20,7 +20,7 @@ class _StubVerifier implements ReceiptVerifier {
 
   @override
   final StorePlatform platform;
-  String productId = 'raen.unlock_2h';
+  String productId = 'lemani.unlock_2h';
   DateTime purchasedAt = DateTime.utc(2026, 10, 23, 12);
   bool alreadyConsumed = false;
   bool storeEnforcesSingleUse = false;
@@ -54,7 +54,7 @@ class _StubVerifier implements ReceiptVerifier {
 PurchaseClaim _claim(
   String transactionId, {
   StorePlatform platform = StorePlatform.ios,
-  String productId = 'raen.unlock_2h',
+  String productId = 'lemani.unlock_2h',
   String? receipt,
 }) => PurchaseClaim(
   platform: platform,
@@ -81,8 +81,8 @@ void main() {
     service = UnlockPurchaseService(
       verifiers: {StorePlatform.ios: apple, StorePlatform.android: google},
       productIds: {
-        StorePlatform.ios: 'raen.unlock_2h',
-        StorePlatform.android: 'raen.unlock_2h',
+        StorePlatform.ios: 'lemani.unlock_2h',
+        StorePlatform.android: 'lemani.unlock_2h',
       },
       registry: registry,
       paywallStore: paywall,
@@ -135,12 +135,12 @@ void main() {
   test('the product must be the configured one — both as claimed and as '
       'signed by the store', () async {
     await expectLater(
-      service.redeem(_claim('t1', productId: 'raen.other')),
+      service.redeem(_claim('t1', productId: 'lemani.other')),
       _rejected(ReceiptRejection.wrongProduct),
     );
     expect(apple.verifyCalls, 0);
 
-    apple.productId = 'raen.other';
+    apple.productId = 'lemani.other';
     await expectLater(
       service.redeem(_claim('t2')),
       _rejected(ReceiptRejection.wrongProduct),
@@ -272,7 +272,7 @@ void main() {
           payments.service.redeem(
             PurchaseClaim(
               platform: StorePlatform.ios,
-              productId: 'raen.unlock_2h',
+              productId: 'lemani.unlock_2h',
               receipt: receipt,
               transactionId: 'fake-1',
             ),
@@ -299,7 +299,7 @@ void main() {
               platform: platform,
               productId: platform == StorePlatform.fake
                   ? FakeReceiptVerifier.productId
-                  : 'raen.unlock_2h',
+                  : 'lemani.unlock_2h',
               receipt: fakeReceipt,
               transactionId: 'fake-1',
             ),

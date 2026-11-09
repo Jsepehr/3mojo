@@ -8,7 +8,7 @@ limiti del proxy, comandi utili) vedi [`server/deploy/README.md`](../server/depl
 per tutte le variabili [`server/README.md`](../server/README.md).
 
 > Il deploy **non è mai stato provato** su una macchina vera: se qualcosa non torna, il
-> primo posto dove guardare è `docker compose logs raen` (vedi "Se qualcosa non va").
+> primo posto dove guardare è `docker compose logs lemani` (vedi "Se qualcosa non va").
 
 ## Cosa ti serve
 
@@ -46,12 +46,12 @@ Collegati come root (`ssh root@IP`) ed esegui:
 
 ```bash
 apt update && apt -y upgrade
-adduser raen && usermod -aG sudo raen        # un utente normale, non root
+adduser lemani && usermod -aG sudo lemani        # un utente normale, non root
 ufw allow OpenSSH && ufw allow 80 && ufw allow 443 && ufw --force enable
-curl -fsSL https://get.docker.com | sh && usermod -aG docker raen
+curl -fsSL https://get.docker.com | sh && usermod -aG docker lemani
 ```
 
-Esci, rientra come `ssh raen@IP` e controlla:
+Esci, rientra come `ssh lemani@IP` e controlla:
 
 ```bash
 docker compose version
@@ -62,10 +62,10 @@ Dal Mac, dalla cartella del progetto (serve solo `server/`):
 
 ```bash
 rsync -av --exclude build --exclude .dart_tool --exclude data \
-  server/ raen@IP:~/raen/server/
+  server/ lemani@IP:~/lemani/server/
 ```
 
-### 5. Configura (sulla VPS, in `~/raen/server/deploy`)
+### 5. Configura (sulla VPS, in `~/lemani/server/deploy`)
 
 ```bash
 mkdir -p secrets && chmod 700 secrets
@@ -81,7 +81,7 @@ Nel `.env` imposta:
 
 | Variabile | Valore |
 |---|---|
-| `RAEN_DOMAIN` | `api.tuodominio.it` |
+| `LEMANI_DOMAIN` | `api.tuodominio.it` |
 | `ACME_EMAIL` | la tua email (avvisi di scadenza del certificato) |
 | `PAYMENTS_MODE` | `real` |
 | `MODERATION_KEY`, `PAYMENTS_TRANSACTION_HASH_KEY`, `ADMIN_TOKEN`, `METRICS_TOKEN` | i quattro valori generati sopra |
@@ -97,8 +97,8 @@ cambiarle rende illeggibili i dati cifrati già scritti.
 ```bash
 docker compose build
 docker compose up -d
-docker compose ps                              # raen e caddy "running/healthy"
-docker compose logs raen | head -30            # righe JSON: server.started, payments.mode…
+docker compose ps                              # lemani e caddy "running/healthy"
+docker compose logs lemani | head -30            # righe JSON: server.started, payments.mode…
 curl -fsS https://api.tuodominio.it/           # {"service":"3mojo","status":"ok"}
 ```
 
@@ -123,7 +123,7 @@ Per le build di release (firma, Play Console) vedi `scripts/build_release.sh` e
 
 | Sintomo | Cosa controllare |
 |---|---|
-| `raen` si riavvia in loop | `docker compose logs raen`: dice quale controllo di sicurezza è fallito (manca una chiave, `PAYMENTS_MODE` non è `real`, un token è troppo corto…). |
+| `lemani` si riavvia in loop | `docker compose logs lemani`: dice quale controllo di sicurezza è fallito (manca una chiave, `PAYMENTS_MODE` non è `real`, un token è troppo corto…). |
 | `curl` dà errore di certificato | Il DNS non è ancora arrivato, oppure le porte 80/443 sono chiuse (firewall `ufw` o pannello del provider). `docker compose logs caddy` mostra il motivo. |
 | I telefoni non si vedono | Non sono fermi da 1 minuto, il GPS al chiuso sbaglia di decine di metri (il raggio è circa 100 m), oppure uno dei due ha ancora "dati finti" acceso. |
 | L'app dice che il server non è raggiungibile | La build non ha `API_BASE_URL=https://…`, oppure il certificato non è ancora valido. |
@@ -131,7 +131,7 @@ Per le build di release (firma, Play Console) vedi `scripts/build_release.sh` e
 
 ## Dopo il primo avvio
 
-- **Log in tempo reale:** `docker compose logs -f raen` (una riga JSON per evento, senza IP né token).
+- **Log in tempo reale:** `docker compose logs -f lemani` (una riga JSON per evento, senza IP né token).
 - **Aggiornare il server:** si fa di notte, perché un riavvio chiude tutte le sessioni in corso (lo
   stato è in RAM, per progetto). Procedura e rollback in `server/deploy/README.md` §4.
 - **Cosa resta su disco:** solo gli hash degli sblocchi e i record di moderazione cifrati
@@ -142,16 +142,16 @@ Per le build di release (firma, Play Console) vedi `scripts/build_release.sh` e
 Il blocco delle foto lo decide **solo il server**, quindi si cambia senza toccare le app già
 installate né aggiornare gli store.
 
-**Accendere il "tutto gratis"** (sulla VPS, in `~/raen/server/deploy`):
+**Accendere il "tutto gratis"** (sulla VPS, in `~/lemani/server/deploy`):
 
 ```bash
 nano .env                    # aggiungi la riga:  PAYWALL_MODE=free
-docker compose up -d --no-deps raen
-docker compose logs --since 1m raen | grep paywall     # deve dire "mode":"free"
+docker compose up -d --no-deps lemani
+docker compose logs --since 1m lemani | grep paywall     # deve dire "mode":"free"
 ```
 
 **Tornare a pagamento**, quando vuoi: togli la riga `PAYWALL_MODE` (o scrivi `paid`) e ripeti
-`docker compose up -d --no-deps raen`. Il log deve dire `"mode":"paid"`.
+`docker compose up -d --no-deps lemani`. Il log deve dire `"mode":"paid"`.
 
 Cose da sapere:
 - Un riavvio **chiude tutte le sessioni in corso** (chi è collegato vede "Server in riavvio" e rifà

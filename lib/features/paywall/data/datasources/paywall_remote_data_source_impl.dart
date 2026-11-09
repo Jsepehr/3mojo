@@ -12,7 +12,7 @@ import 'paywall_remote_data_source.dart';
 /// push in tempo reale della connessione condivisa — controllare lo
 /// sblocco è un'azione puntuale, non qualcosa che cambia da solo mentre
 /// la si guarda). Il token viaggia sempre nel corpo, mai nell'URL. Ogni
-/// chiamata dichiara la versione del protocollo (header `X-Raen-Protocol`,
+/// chiamata dichiara la versione del protocollo (header `X-Lemani-Protocol`,
 /// vedi `ProtocolConfig`); con **426** il server dice che l'app è troppo
 /// vecchia → [AppUpdateRequiredException].
 class PaywallRemoteDataSourceImpl implements PaywallRemoteDataSource {

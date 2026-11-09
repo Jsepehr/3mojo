@@ -18,7 +18,7 @@ import kotlin.math.max
 import kotlin.math.roundToInt
 
 /**
- * Lato Android del canale `raen/face_detection` (vedi `face_detector_io.dart`):
+ * Lato Android del canale `lemani/face_detection` (vedi `face_detector_io.dart`):
  * `android.media.FaceDetector` del sistema operativo — tutto sul dispositivo,
  * nessuna libreria esterna, nessuna rete, nessuna telemetria. Risponde solo
  * "c'è almeno un volto sì/no"; non estrae né conserva nulla del volto.
@@ -83,13 +83,13 @@ object FaceDetectionChannel {
 
     private val executor: ExecutorService by lazy {
         Executors.newSingleThreadExecutor { runnable ->
-            Thread(runnable, "raen-face-detection").apply { isDaemon = true }
+            Thread(runnable, "lemani-face-detection").apply { isDaemon = true }
         }
     }
     private val mainHandler = Handler(Looper.getMainLooper())
 
     fun register(messenger: BinaryMessenger) {
-        MethodChannel(messenger, "raen/face_detection").setMethodCallHandler { call, result ->
+        MethodChannel(messenger, "lemani/face_detection").setMethodCallHandler { call, result ->
             if (call.method != "detectFace") {
                 result.notImplemented()
                 return@setMethodCallHandler

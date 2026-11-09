@@ -1,6 +1,6 @@
-# Immagine del server Raen.   Build dalla cartella server/:
+# Immagine del server Lemani.   Build dalla cartella server/:
 #
-#   docker build -f deploy/Dockerfile -t raen-server .
+#   docker build -f deploy/Dockerfile -t lemani-server .
 #
 # Due stadi: si compila con dart_frog + `dart compile exe` (eseguibile AOT, un
 # solo file) e si copia in un'immagine Debian minima.
@@ -48,21 +48,21 @@ RUN apt-get update \
  && rm -rf /var/lib/apt/lists/*
 
 # Utente non privilegiato; DATA_DIR e MODERATION_DIR sono volumi (compose).
-RUN useradd --system --uid 10001 --home-dir /app --shell /usr/sbin/nologin raen \
- && mkdir -p /app /var/lib/raen/data /var/lib/raen/moderation \
- && chown -R raen:raen /app /var/lib/raen
+RUN useradd --system --uid 10001 --home-dir /app --shell /usr/sbin/nologin lemani \
+ && mkdir -p /app /var/lib/lemani/data /var/lib/lemani/moderation \
+ && chown -R lemani:lemani /app /var/lib/lemani
 
-COPY --from=build --chown=raen:raen /app/build/bin/server /app/server
+COPY --from=build --chown=lemani:lemani /app/build/bin/server /app/server
 
 # Se la libc non coincide con quella della build, ldd lo dice ORA.
 RUN ! ldd /app/server 2>&1 | grep -qi "not found"
 
-USER raen
+USER lemani
 WORKDIR /app
 
 ENV PORT=8080 \
-    DATA_DIR=/var/lib/raen/data \
-    MODERATION_DIR=/var/lib/raen/moderation
+    DATA_DIR=/var/lib/lemani/data \
+    MODERATION_DIR=/var/lib/lemani/moderation
 
 EXPOSE 8080
 

@@ -24,7 +24,7 @@ void main() {
   test('the protocol version is declared once, aligned with the server', () {
     // server/lib/src/protocol_version.dart: ProtocolPolicy.currentVersion.
     expect(ProtocolConfig.version, 1);
-    expect(ProtocolConfig.httpHeader, 'X-Raen-Protocol');
+    expect(ProtocolConfig.httpHeader, 'X-Lemani-Protocol');
     expect(ProtocolConfig.closeCodeUpdateRequired, 4012);
   });
 }

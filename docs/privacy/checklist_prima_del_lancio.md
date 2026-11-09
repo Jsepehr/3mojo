@@ -22,7 +22,7 @@
 
 ## 2. App: modifiche prima della release (codice non toccato in questa revisione)
 
-- [ ] **[B]** **Email di sicurezza** vera e presidiata in `lib/core/config/safety_contact.dart:12` (oggi `safety@raen.example`, che non riceve posta).
+- [ ] **[B]** **Email di sicurezza** vera e presidiata in `lib/core/config/safety_contact.dart:12` (oggi `safety@lemani.example`, che non riceve posta).
 - [x] **[B]** **Informativa privacy in app**: `UiPrivacyPolicy` (testi `privacy_*` negli ARB di tutte le lingue), dal menu laterale, da "Informazioni", dal profilo (anche nell'onboarding, accanto a consenso e termini) e dai termini d'uso. Resta da compilare `lib/core/config/privacy_policy_info.dart` (segnaposto `TODO(privacy)`: titolare, email, hosting, garanzie, data) e da pubblicare l'URL (§1).
 - [x] **[B, Android]** **Informativa in evidenza** sulla posizione anche in background, **prima** della richiesta del permesso: `UiLocationDisclosure` al tap su Start, finché il permesso non è concesso; anche su iOS, con il testo "solo con l'app aperta" (testi in [store_privacy.md](store_privacy.md) §C).
 - [x] Ritiro del consenso immediato: una modifica del profilo da online che cambia genere, chi cerchi, "mostra il mio genere" o fa perdere il consenso chiude prima la sessione, con conferma (`UpdateProfileUseCase`, DPIA D4 e §6.9). Le lingue valgono dal prossimo Start (il luogo si sceglie a ogni Start, non si cambia da online).
@@ -51,7 +51,7 @@ Con **Play App Signing** (consigliato, e obbligatorio per gli AAB) le chiavi son
 
 - [ ] **Creare la chiave di upload** su una macchina fidata, fuori dal repository (JDK 17; `keytool` sta in `$JAVA_HOME/bin`):
   ```sh
-  keytool -genkeypair -v -keystore ~/raen-upload-keystore.jks \
+  keytool -genkeypair -v -keystore ~/lemani-upload-keystore.jks \
     -storetype PKCS12 -keyalg RSA -keysize 2048 -validity 10000 -alias upload
   ```
   `keytool` chiede la password del keystore e i dati del certificato (nome, organizzazione: non vanno a nessuno salvo che dentro il certificato). Con PKCS12 la password della chiave è la stessa del keystore. Validità di 10000 giorni (circa 27 anni): Play chiede che il certificato scada dopo il 22 ottobre 2033.
@@ -72,18 +72,18 @@ Con **Play App Signing** (consigliato, e obbligatorio per gli AAB) le chiavi son
 
 Riferimento: tabella delle variabili in `server/README.md`.
 
-- [ ] **[B]** **`RAEN_ENV=production`**: fatto nel codice (fail closed: il server non parte con una configurazione incompleta, `ServerEnvironment`) — resta da **impostarlo** in `deploy/.env`/compose (`docker-compose.yml` lo fissa).
+- [ ] **[B]** **`LEMANI_ENV=production`**: fatto nel codice (fail closed: il server non parte con una configurazione incompleta, `ServerEnvironment`) — resta da **impostarlo** in `deploy/.env`/compose (`docker-compose.yml` lo fissa).
 - [ ] **[B]** **TLS**: `TLS_CERT_PATH` + `TLS_KEY_PATH`, oppure un reverse proxy che termina TLS e non è raggiungibile in chiaro dall'esterno. *Predisposto*: `server/deploy/` (Caddy, rete interna, nessuna porta pubblicata); da fare: dominio, DNS, primo `docker compose up`.
 - [ ] **[B]** **`TRUSTED_PROXY`** con gli IP del proxy, se c'è un proxy. Senza, tutti i client sembrano lo stesso IP: limiti per IP e soglia dei 2 IP non funzionano, e il cooldown colpirebbe tutti. Il proxy deve mandare `X-Forwarded-For` e `X-Forwarded-Proto: https`. *Fatto nel codice*: gli indirizzi IPv4-mapped (`::ffff:127.0.0.1`) coincidono con la forma IPv4; nel compose `TRUSTED_PROXY` è l'indirizzo fisso di Caddy.
 - [ ] **[B]** **`MODERATION_KEY`** (32 byte in base64, `openssl rand -base64 32`), fuori dal repository e dai backup dei record. Senza, i record **non** vengono salvati (lo dice il log all'avvio).
 - [x] File dei record creati con permessi `600` in una cartella `700` (codice e test, `secure_file.dart`).
-- [ ] **`MODERATION_DIR`** su un disco non condiviso (nel compose: volume `raen_moderation`), incluso nei piani di cancellazione (i file oltre 30 giorni li cancella il server, ma un backup del disco no).
+- [ ] **`MODERATION_DIR`** su un disco non condiviso (nel compose: volume `lemani_moderation`), incluso nei piani di cancellazione (i file oltre 30 giorni li cancella il server, ma un backup del disco no).
 - [ ] **[B]** **`ADMIN_TOKEN`** (≥ 32 caratteri, `openssl rand -hex 32`) per gli endpoint `/admin/reports`. **Non** impostare `ADMIN_ALLOW_INSECURE_HTTP`.
 - [ ] **[B]** **`PAYMENTS_MODE=real`** con `APPLE_BUNDLE_ID`, `APPLE_PRODUCT_ID`, `APPLE_ENVIRONMENT=production`, `GOOGLE_PACKAGE_NAME`, `GOOGLE_PRODUCT_ID`, `GOOGLE_SERVICE_ACCOUNT_JSON_PATH`. Mai `fake` in produzione (con TLS o proxy il default è già `real`).
 - [ ] Notifiche di rimborso: `APPLE_NOTIFICATIONS_ENABLED=true`, `GOOGLE_RTDN_TOKEN`, URL configurati negli store.
-- [x] Persistenza di sblocchi e transazioni riscattate (solo SHA-256 del token e HMAC della transazione, cifrati, `DATA_DIR`): un riavvio non fa perdere gli sblocchi né riapre il doppio riscatto Apple (codice e test). Resta da fare: **`PAYMENTS_TRANSACTION_HASH_KEY`** fissa (obbligatoria in production), volume `raen_data` su disco persistente e incluso nei backup (non critico: solo hash). Limite residuo: dopo un riavvio un nuovo tentativo della stessa transazione riceve 409 (il token in chiaro non c'è più).
+- [x] Persistenza di sblocchi e transazioni riscattate (solo SHA-256 del token e HMAC della transazione, cifrati, `DATA_DIR`): un riavvio non fa perdere gli sblocchi né riapre il doppio riscatto Apple (codice e test). Resta da fare: **`PAYMENTS_TRANSACTION_HASH_KEY`** fissa (obbligatoria in production), volume `lemani_data` su disco persistente e incluso nei backup (non critico: solo hash). Limite residuo: dopo un riavvio un nuovo tentativo della stessa transazione riceve 409 (il token in chiaro non c'è più).
 - [ ] **`ATTESTATION_MODE=log`** al lancio con `APPLE_TEAM_ID`, `APPLE_APP_ATTEST_ENVIRONMENT=production`, `PLAY_INTEGRITY_SERVICE_ACCOUNT_JSON_PATH` (o quello dei pagamenti); dopo 1-2 settimane di metriche, **`enforce`**. **Non** impostare `ATTESTATION_ALLOW_FAKE`.
-- [x] **Non** impostare `DEBUG_ENDPOINTS_TOKEN` (né `ADMIN_ALLOW_INSECURE_HTTP`, `ATTESTATION_ALLOW_FAKE`) in produzione: con `RAEN_ENV=production` il server si rifiuta di partire se ci sono; `PAYMENTS_MODE=fake` con TLS/proxy è rifiutato sempre (codice e test).
+- [x] **Non** impostare `DEBUG_ENDPOINTS_TOKEN` (né `ADMIN_ALLOW_INSECURE_HTTP`, `ATTESTATION_ALLOW_FAKE`) in produzione: con `LEMANI_ENV=production` il server si rifiuta di partire se ci sono; `PAYMENTS_MODE=fake` con TLS/proxy è rifiutato sempre (codice e test).
 - [x] CORS spento in production (`CORS_ALLOW_ORIGIN` solo se serve davvero un client web); limite di 64 KB al corpo delle rotte HTTP e tetto alle connessioni WebSocket (`MAX_WS_CONNECTIONS`) (codice e test).
 - [ ] Limiti anche nel reverse proxy (`server/deploy/README.md` §5): corpo 64 KB e nessun access log sono già nel `Caddyfile`; resta un tetto di connessioni per IP e un rate limit generico (opzionali, valutare con il traffico reale).
 - [x] Versione del protocollo (`hello.protocol`, `updateRequired`/4012, 426 sulle rotte HTTP): predisposta, politica N e N-1. Da fare: compilare gli indirizzi degli store in `lib/core/config/app_update_config.dart` (`TODO(release)`) e ricordare, a ogni cambio di protocollo, di pubblicare prima l'app e alzare dopo `MIN_PROTOCOL_VERSION`.
@@ -119,7 +119,7 @@ Riferimento: tabella delle variabili in `server/README.md`.
 
 Annotare per ciascuno il modello di dispositivo, la versione dell'OS e l'esito.
 
-- [ ] **Face check**: Android (`android.media.FaceDetector`, più vecchio e meno tollerante di ML Kit: provarlo su almeno 3-4 marche, Samsung compresa) e iPhone (Apple Vision) con selfie normale, poca luce, controluce, occhiali (anche da sole), volto girato o inclinato, viso parzialmente fuori inquadratura, senza volto, foto di uno schermo; selfie verticale e orizzontale (orientamento EXIF). Annotare i falsi negativi: le soglie si regolano in `FaceDetectionChannel.kt` (`MIN_CONFIDENCE`, `MIN_FACE_WIDTH_RATIO`, `MAX_LONG_SIDE`). Il file temporaneo non resta nella cache (`raen_face_check_*`).
+- [ ] **Face check**: Android (`android.media.FaceDetector`, più vecchio e meno tollerante di ML Kit: provarlo su almeno 3-4 marche, Samsung compresa) e iPhone (Apple Vision) con selfie normale, poca luce, controluce, occhiali (anche da sole), volto girato o inclinato, viso parzialmente fuori inquadratura, senza volto, foto di uno schermo; selfie verticale e orizzontale (orientamento EXIF). Annotare i falsi negativi: le soglie si regolano in `FaceDetectionChannel.kt` (`MIN_CONFIDENCE`, `MIN_FACE_WIDTH_RATIO`, `MAX_LONG_SIDE`). Il file temporaneo non resta nella cache (`lemani_face_check_*`).
 - [ ] **Selfie**: nessuna copia in galleria su più marche Android (alcune app fotocamera di sistema la salvano); flip; nessun EXIF nella foto ricevuta dall'altro telefono.
 - [ ] **FLAG_SECURE** (Android): screenshot bloccato, registrazione dello schermo nera, cast nero, anteprima nera nei recenti.
 - [ ] **PrivacyCover** (iOS): selettore delle app coperto in blu; i dialoghi di permesso di posizione e fotocamera **non** finiscono su schermo blu; il contenuto torna al rientro.
