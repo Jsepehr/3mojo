@@ -41,10 +41,11 @@ class PrivacyPolicyInfo {
   static const String? dpoContact = null;
 
   /// Il fornitore di hosting dei server e il Paese (responsabile art. 28).
-  /// TODO(privacy): scrivere il nome del fornitore appena scelto (e farlo
-  /// uguale nella pagina pubblica); oggi dice solo che è nell'UE.
+  /// Deve restare uguale nella pagina pubblica (`docs/sito_pubblico/`).
+  /// TODO(privacy): accettare il DPA di IONOS dal pannello e annotarlo nel
+  /// registro dei trattamenti.
   static const hostingProvider =
-      'Un fornitore di hosting con sede nell\'Unione europea';
+      'IONOS SE (Germania), con i server in un data center nell\'Unione europea';
 
   /// Per quanto il fornitore di hosting tiene i log tecnici (IP e orari).
   /// TODO(privacy): impostarlo davvero sul server (raccomandazione DPIA:

@@ -60,7 +60,7 @@ Se più persone diverse segnalano la stessa sessione, questa può essere chiusa 
 
 ### Con chi condividiamo i dati
 - **Altri utenti**: solo quanto indicato sopra.
-- **[Fornitore di hosting, Paese UE]**, che gestisce i server per nostro conto (responsabile del trattamento).
+- **IONOS SE (Germania), con i server in un data center nell'Unione europea**, che gestisce i server per nostro conto (responsabile del trattamento).
 - **Apple e Google**, per la distribuzione dell'app, i pagamenti e la verifica del dispositivo. **[Da verificare: su Android la libreria di pagamento di Google (Play Billing Library) potrebbe inviare a Google dati tecnici di diagnostica sul proprio funzionamento. Se confermato, dirlo qui (vedi [store_privacy.md](store_privacy.md) §B e la DPIA §6.7).]** Possono trattare dati negli Stati Uniti, con le garanzie previste dai loro termini (**[Data Privacy Framework UE-USA / clausole contrattuali tipo: da verificare]**).
 - **Autorità**, solo se la legge lo impone.
 
@@ -138,7 +138,7 @@ If several different people report the same session, it may be closed automatica
 
 ### Who we share data with
 - **Other users**: only what is described above.
-- **[Hosting provider, EU country]**, which runs our servers on our behalf (processor).
+- **IONOS SE (Germany), with servers in a data center in the European Union**, which runs our servers on our behalf (processor).
 - **Apple and Google**, for app distribution, payments and the device check. **[To be verified: on Android, Google's payment library (Play Billing Library) may send Google technical diagnostics about its own operation. If confirmed, say so here (see [store_privacy.md](store_privacy.md) §B and DPIA §6.7).]** They may process data in the United States, with the safeguards set out in their terms (**[EU-US Data Privacy Framework / standard contractual clauses: to be verified]**).
 - **Authorities**, only where the law requires it.
 

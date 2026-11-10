@@ -18,7 +18,7 @@
 
 | Soggetto | Servizio | Ruolo proposto (da validare) | Paese / trasferimento | Contratto |
 |---|---|---|---|---|
-| **[Fornitore di hosting]** | Server Dart Frog, disco dei record di moderazione, reverse proxy | Responsabile (art. 28) | **[UE raccomandato]** | **[DPA da firmare]** |
+| **IONOS SE (Germania)** | Server Dart Frog, disco dei record di moderazione, reverse proxy | Responsabile (art. 28) | UE (data center nell'UE) | **[DPA da accettare dal pannello IONOS]** |
 | **[Fornitore email]** | Casella del contatto di sicurezza e della privacy | Responsabile (art. 28) | **[ ]** | **[DPA]** |
 | Apple Inc. / Apple Distribution International | App Store, acquisti in-app (StoreKit), App Attest (quando acceso) | Titolare autonomo per distribuzione e pagamenti; da qualificare per App Attest | USA/Irlanda, DPF o SCC dei termini Apple (da verificare) | Apple Developer Program License Agreement |
 | Google LLC / Google Ireland | Google Play, Play Billing (compresa l'eventuale diagnostica della Play Billing Library, da verificare), Play Integrity (quando acceso) | Titolare autonomo per Play e Billing; da qualificare per Play Integrity e per la diagnostica della Billing Library, se confermata (possibile contitolarità) | USA/Irlanda, DPF o SCC dei termini Google (da verificare) | Developer Distribution Agreement, Android SDK License (Billing), termini Play Integrity |
