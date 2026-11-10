@@ -1,6 +1,6 @@
 # Reverse proxy TLS davanti al server Raen (vedi docker-compose.yml).
 # Il certificato lo ottiene e lo rinnova Caddy da solo (Let's Encrypt):
-# RAEN_DOMAIN deve puntare qui (DNS) e le porte 80/443 essere raggiungibili.
+# LEMANI_DOMAIN deve puntare qui (DNS) e le porte 80/443 essere raggiungibili.
 
 {
 	# Contatto per Let's Encrypt (avvisi di scadenza): ACME_EMAIL, obbligatoria
@@ -8,7 +8,7 @@
 	email {$ACME_EMAIL}
 }
 
-{$RAEN_DOMAIN} {
+{$LEMANI_DOMAIN} {
 	# NESSUN access log, apposta: l'URL di `POST /paywall/notifications/google`
 	# porta il token RTDN in query string (`?token=...`) e finirebbe in chiaro
 	# in un log. Senza la direttiva `log` Caddy non scrive access log (restano

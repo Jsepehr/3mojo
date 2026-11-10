@@ -27,7 +27,7 @@ services:
     environment:
       # Valori che non si discutono in questo deploy (sovrascrivono .env).
       PORT: "8080"
-      RAEN_ENV: production
+      LEMANI_ENV: production
       DATA_DIR: /var/lib/raen/data
       MODERATION_DIR: /var/lib/raen/moderation
       # Caddy è l'unico proxy fidato: il suo indirizzo è fisso (rete sotto).
@@ -83,7 +83,7 @@ services:
       - "443:443"
       - "443:443/udp"
     environment:
-      RAEN_DOMAIN: ${RAEN_DOMAIN:?imposta RAEN_DOMAIN nel .env}
+      LEMANI_DOMAIN: ${LEMANI_DOMAIN:?imposta LEMANI_DOMAIN nel .env}
       ACME_EMAIL: ${ACME_EMAIL:?imposta ACME_EMAIL nel .env}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro

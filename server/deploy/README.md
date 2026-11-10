@@ -61,26 +61,26 @@ docker compose up -d
 # 3. Verifica
 docker compose ps                                  # raen e caddy "healthy/running"
 docker compose logs raen | head -30                # righe JSON: server.started, payments.mode...
-curl -fsS https://$RAEN_DOMAIN/                    # {"service":"3mojo","status":"ok"}
+curl -fsS https://$LEMANI_DOMAIN/                    # {"service":"3mojo","status":"ok"}
 docker compose exec raen curl -fsS http://127.0.0.1:8080/metrics   # contatori
 ```
 
-Con `RAEN_ENV=production` (fissato dal compose) il server **non parte** se manca
+Con `LEMANI_ENV=production` (fissato dal compose) il server **non parte** se manca
 una difesa: `PAYMENTS_MODE=real`, `MODERATION_KEY` valida, `ADMIN_TOKEN` ≥ 32
 caratteri, `PAYMENTS_TRANSACTION_HASH_KEY` fissa, e nessuno tra
 `DEBUG_ENDPOINTS_TOKEN`, `ADMIN_ALLOW_INSECURE_HTTP`, `ATTESTATION_ALLOW_FAKE`.
 Se `docker compose ps` mostra `raen` che si riavvia in loop, `docker compose logs
 raen` dice quale controllo è fallito.
 
-Poi, nell'app: `--dart-define=API_BASE_URL=https://$RAEN_DOMAIN` (e le altre
+Poi, nell'app: `--dart-define=API_BASE_URL=https://$LEMANI_DOMAIN` (e le altre
 define in `lib/core/config/`).
 
 ### Notifiche degli store
 
 - Apple: App Store Connect → URL delle notifiche (versione 2):
-  `https://$RAEN_DOMAIN/paywall/notifications/apple`.
+  `https://$LEMANI_DOMAIN/paywall/notifications/apple`.
 - Google: sottoscrizione push di Pub/Sub verso
-  `https://$RAEN_DOMAIN/paywall/notifications/google?token=<GOOGLE_RTDN_TOKEN>`.
+  `https://$LEMANI_DOMAIN/paywall/notifications/google?token=<GOOGLE_RTDN_TOKEN>`.
   Per questo Caddy **non scrive access log**: il token è nell'URL.
 
 ## 3. Cosa si conserva, dove

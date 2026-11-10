@@ -7,7 +7,7 @@ final _key32 = base64Encode(List.filled(32, 3));
 final _token = 'a' * 32;
 
 Map<String, String> _production([Map<String, String> overrides = const {}]) => {
-  'RAEN_ENV': 'production',
+  'LEMANI_ENV': 'production',
   'PAYMENTS_MODE': 'real',
   'MODERATION_KEY': _key32,
   'ADMIN_TOKEN': _token,
@@ -16,7 +16,7 @@ Map<String, String> _production([Map<String, String> overrides = const {}]) => {
 };
 
 void main() {
-  group('RAEN_ENV=production fails closed', () {
+  group('LEMANI_ENV=production fails closed', () {
     test('a complete configuration starts', () {
       expect(ServerEnvironment.fatalProblems(_production()), isEmpty);
       expect(
@@ -95,7 +95,7 @@ void main() {
 
     test('every problem is reported at once, in the exception', () {
       expect(
-        () => ServerEnvironment.requireValid({'RAEN_ENV': 'production'}),
+        () => ServerEnvironment.requireValid({'LEMANI_ENV': 'production'}),
         throwsA(
           isA<StateError>().having(
             (e) => e.message,
@@ -111,24 +111,24 @@ void main() {
       );
     });
 
-    test('RAEN_ENV is case-insensitive and a typo is refused', () {
+    test('LEMANI_ENV is case-insensitive and a typo is refused', () {
       expect(
-        ServerEnvironment.isProduction({'RAEN_ENV': 'Production'}),
+        ServerEnvironment.isProduction({'LEMANI_ENV': 'Production'}),
         isTrue,
       );
       expect(ServerEnvironment.isProduction({}), isFalse);
       expect(
-        ServerEnvironment.fatalProblems({'RAEN_ENV': 'prod'}).join(),
-        contains('RAEN_ENV'),
+        ServerEnvironment.fatalProblems({'LEMANI_ENV': 'prod'}).join(),
+        contains('LEMANI_ENV'),
       );
       expect(
-        ServerEnvironment.fatalProblems({'RAEN_ENV': 'development'}),
+        ServerEnvironment.fatalProblems({'LEMANI_ENV': 'development'}),
         isEmpty,
       );
     });
   });
 
-  group('without RAEN_ENV', () {
+  group('without LEMANI_ENV', () {
     test('a plain local server starts with nothing set', () {
       expect(ServerEnvironment.fatalProblems({}), isEmpty);
       expect(

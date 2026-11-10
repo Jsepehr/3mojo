@@ -4,26 +4,26 @@ import 'dart:io';
 import 'package:threemojo_server/src/admin_reports_api.dart';
 import 'package:threemojo_server/src/moderation_records.dart';
 
-/// `RAEN_ENV` e i controlli "fail closed" dell'avvio.
+/// `LEMANI_ENV` e i controlli "fail closed" dell'avvio.
 ///
-/// Con `RAEN_ENV=production` il server **non parte** se la configurazione
+/// Con `LEMANI_ENV=production` il server **non parte** se la configurazione
 /// lascerebbe aperta una porta pensata per lo sviluppo o ne dimenticherebbe
 /// una di sicurezza: meglio un deploy che fallisce subito, e si vede, che un
 /// server in produzione che regala sblocchi o non salva le segnalazioni.
-/// Senza `RAEN_ENV` (o `development`) valgono i default da sviluppo, con
+/// Senza `LEMANI_ENV` (o `development`) valgono i default da sviluppo, con
 /// una sola eccezione che vale **sempre**: `PAYMENTS_MODE=fake` esplicito su
 /// un server con TLS o `TRUSTED_PROXY` (cioè pubblico) è rifiutato.
 class ServerEnvironment {
   const ServerEnvironment._();
 
-  static const variable = 'RAEN_ENV';
+  static const variable = 'LEMANI_ENV';
   static const dataDirVariable = 'DATA_DIR';
   static const defaultDataDir = 'data';
 
   static String _value(Map<String, String> env, String name) =>
       env[name]?.trim() ?? '';
 
-  /// `true` solo con `RAEN_ENV=production` (maiuscole ignorate).
+  /// `true` solo con `LEMANI_ENV=production` (maiuscole ignorate).
   static bool isProduction(Map<String, String> env) =>
       _value(env, variable).toLowerCase() == 'production';
 

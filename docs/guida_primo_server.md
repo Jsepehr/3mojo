@@ -81,7 +81,7 @@ Nel `.env` imposta:
 
 | Variabile | Valore |
 |---|---|
-| `RAEN_DOMAIN` | `api.tuodominio.it` |
+| `LEMANI_DOMAIN` | `api.tuodominio.it` |
 | `ACME_EMAIL` | la tua email (avvisi di scadenza del certificato) |
 | `PAYMENTS_MODE` | `real` |
 | `MODERATION_KEY`, `PAYMENTS_TRANSACTION_HASH_KEY`, `ADMIN_TOKEN`, `METRICS_TOKEN` | i quattro valori generati sopra |

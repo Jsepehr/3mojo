@@ -95,7 +95,7 @@ void main() {
       );
       expect(
         CorsPolicy.fromEnvironment({
-          'RAEN_ENV': 'production',
+          'LEMANI_ENV': 'production',
         }).headersFor('https://evil.example'),
         isEmpty,
       );
@@ -103,7 +103,7 @@ void main() {
 
     test('an allow-list echoes only listed origins', () {
       final policy = CorsPolicy.fromEnvironment({
-        'RAEN_ENV': 'production',
+        'LEMANI_ENV': 'production',
         'CORS_ALLOW_ORIGIN': 'https://raen.example, https://app.raen.example',
       });
       final ok = policy.headersFor('https://raen.example');
@@ -123,7 +123,7 @@ void main() {
           isEmpty,
         );
         final star = CorsPolicy.fromEnvironment({
-          'RAEN_ENV': 'production',
+          'LEMANI_ENV': 'production',
           'CORS_ALLOW_ORIGIN': '*',
         }).headersFor('https://a.example');
         expect(star['Access-Control-Allow-Origin'], '*');
