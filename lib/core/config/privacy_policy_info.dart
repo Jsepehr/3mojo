@@ -42,8 +42,8 @@ class PrivacyPolicyInfo {
 
   /// Il fornitore di hosting dei server e il Paese (responsabile art. 28).
   /// Deve restare uguale nella pagina pubblica (`docs/sito_pubblico/`).
-  /// TODO(privacy): accettare il DPA di IONOS dal pannello e annotarlo nel
-  /// registro dei trattamenti.
+  /// TODO(privacy): verificare con l'assistenza IONOS (server@ionos.it) che il
+  /// contratto includa il DPA dell'art. 28 GDPR e conservare la risposta.
   static const hostingProvider =
       'IONOS SE (Germania), con i server in un data center nell\'Unione europea';
 
