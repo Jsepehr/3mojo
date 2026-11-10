@@ -51,8 +51,8 @@ services:
     deploy:
       resources:
         limits:
-          memory: 1536M
-          cpus: "2.0"
+          memory: 1024M
+          cpus: "1.0"
     read_only: true
     tmpfs:
       - /tmp
