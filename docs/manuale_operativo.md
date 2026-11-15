@@ -314,7 +314,14 @@ cd sito && git add lemani && git commit -m "Lemani: aggiorna privacy" && git pus
 
 - Quando un utente segnala una persona, il server salva un **record cifrato** (selfie, motivo, ora) per 30 giorni, solo se la sessione è stata segnalata. Se 3 sessioni diverse segnalano la stessa, la sessione viene chiusa.
 - **Dichiarazione pubblica:** sul sito hai scritto che controlli le segnalazioni "di norma entro 24 ore", con priorità per quelle sui minori. **È un impegno da rispettare**: se non puoi, cambia il testo del sito (§10) e dell'app.
-- **Come vedere le segnalazioni:** gli endpoint `/admin/reports` (token `ADMIN_TOKEN` nel `.env`, solo via HTTPS). Esempi in `server/README.md`:
+- **Procedura scritta:** [procedura_moderazione.md](procedura_moderazione.md) (cadenza, cosa fare caso per caso, minori e reati, ricorsi). **Comando di ogni giorno:**
+  ```bash
+  scripts/moderazione.sh                 # elenco (prima i minorenni, poi i più vecchi)
+  scripts/moderazione.sh selfie <id>     # guarda il selfie, file temporaneo
+  scripts/moderazione.sh chiudi <id>     # caso chiuso: cancella il record
+  ```
+  Lo script legge il token sul server via SSH: non lo copi mai.
+- **A mano, senza lo script:** gli endpoint `/admin/reports` (token `ADMIN_TOKEN` nel `.env`, solo via HTTPS). Esempi in `server/README.md`:
   ```bash
   # prendi il token dal VPS e usalo qui
   curl -H "Authorization: Bearer <ADMIN_TOKEN>" https://0kopjen.cserverhost.cloud/admin/reports
@@ -322,7 +329,7 @@ cd sito && git add lemani && git commit -m "Lemani: aggiorna privacy" && git pus
   curl -X DELETE -H "Authorization: Bearer <ADMIN_TOKEN>" https://0kopjen.cserverhost.cloud/admin/reports/<id>
   ```
 - **Materiale su minori:** non va conservato né diffuso. Va segnalato alle autorità (in Italia, per esempio, la Polizia Postale e delle Comunicazioni). Se hai dubbi, fermati e chiedi aiuto a un legale.
-- **Mancano ancora:** una procedura scritta (chi guarda, con quale cadenza, cosa fa); un dispositivo sicuro per vedere i selfie.
+- **Mancano ancora:** far rivedere a un legale la parte su minori e reati; un secondo moderatore di fiducia per quando non puoi controllare; valutare un dispositivo dedicato per vedere i selfie.
 - Le mail alla casella `amini.sep@gmail.com` (contatto di sicurezza, privacy e referente minori) vanno lette **regolarmente**.
 
 ---

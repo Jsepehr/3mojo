@@ -13,7 +13,7 @@
 - [ ] Valutare gli obblighi del **DSA** (punto di contatto, segnalazioni, motivazione delle restrizioni come la chiusura automatica, reclami) e le esenzioni per micro e piccole imprese.
 - [ ] **[B]** Pubblicare l'**informativa privacy** a un URL stabile (IT ed EN, più le altre lingue dell'app se possibile).
 - [ ] **[B]** Rivedere i **termini d'uso** in app (`CmpTermsOfUse`) con il consulente. Se cambiano nella sostanza, alzare `Profile.currentTermsVersion`.
-- [ ] **[B]** Scrivere la **procedura di moderazione**: chi revisiona i record (`/admin/reports`), entro quanto (Apple si aspetta un intervento entro 24 ore), cosa fare per "sembra minorenne" e per segnalazioni di reati, quando cancellare un record, come rispondere a un ricorso.
+- [ ] **[B]** Scrivere la **procedura di moderazione**: chi revisiona i record (`/admin/reports`), entro quanto (Apple si aspetta un intervento entro 24 ore), cosa fare per "sembra minorenne" e per segnalazioni di reati, quando cancellare un record, come rispondere a un ricorso. *Bozza scritta in [../procedura_moderazione.md](../procedura_moderazione.md), con lo script `scripts/moderazione.sh`; resta da farla rivedere (minori e reati) e da decidere chi sostituisce il titolare.*
 - [ ] Scrivere la **procedura per i diritti degli interessati** senza account (accesso, cancellazione e opposizione per i record di moderazione; risposta tipo "non abbiamo dati della sessione chiusa").
 - [ ] Scrivere la **procedura per le violazioni di dati** (artt. 33-34: notifica entro 72 ore).
 - [ ] Decidere la **conservazione dei log** del reverse proxy e del provider (raccomandati ≤ 7 giorni, senza query string) e delle email del contatto di sicurezza.

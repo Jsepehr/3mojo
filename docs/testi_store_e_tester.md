@@ -204,7 +204,7 @@ Valori da inserire in App Store Connect. I limiti sono quelli di Apple (controll
 | **Nome** (max 30) | `Lemani: meet people nearby` (26) |
 | **Sottotitolo** (max 30) | `Meet people near you, now` (25) |
 | **Testo promozionale** (max 170) | vedi sotto (128) |
-| **Parole chiave** (max 100, separate da virgola, senza spazi) | `nearby,meet,people,friends,local,social,chat,around,new,real-time,community,city,coffee` (87) |
+| **Parole chiave** (max 100, separate da virgola, senza spazi; niente parole già nel Nome o nel Sottotitolo, che Apple indicizza già) | `friends,local,social,chat,around,new,real-time,community,city,coffee,strangers,hangout,going out` (96) |
 | **URL di supporto** | `https://jsepehr.github.io/lemani/` (contiene l'email di contatto) |
 | **URL di marketing** | facoltativo, lo stesso |
 | **URL informativa privacy** | `https://jsepehr.github.io/lemani/privacy.html` |
@@ -269,7 +269,7 @@ Lemani only shows people who are physically near you, so with a single device th
 - runs entirely on the phone: it never contacts our server, never uses location, camera or any permission, and writes nothing to the device. Demo people are never shown to real users. Tap Exit demo to wipe everything and return to the real app.
 
 HOW TO SEE REAL PEOPLE
-Lemani only shows people who are physically within 100 m, online at the same time, compatible both ways (gender / who they want to meet, set once in the profile) and who have both stayed still for at least one minute. To test the real service: use two devices side by side, with compatible profiles (for example both "Everyone"), tap Start on both and wait about one minute without moving. You will then see each other, can send a meeting request (tap the photo > choose a proposal), accept it on the other device and chat. [If available: a video of the real flow at <link>.]
+Lemani only shows people who are physically within 100 m, online at the same time, compatible both ways (gender / who they want to meet, set once in the profile) and who have both stayed still for at least one minute. To test the real service: use two devices side by side, with compatible profiles (for example both "Everyone"), tap Start on both and wait about one minute without moving. You will then see each other, can send a meeting request (tap the photo > choose a proposal), accept it on the other device and chat.
 
 USER-GENERATED CONTENT AND SAFETY (Guideline 1.2)
 Users must accept the Terms of Use (zero tolerance for objectionable content and abusive users) before going online. Content is limited: a selfie (front camera only, must contain a face), choices from closed lists (place, languages, meeting proposals: no free text, nothing romantic or sexual), and chat text that is only possible after both people accepted a meeting. Every person, request and match has a "..." menu with Block (immediate, both ways) and Report (closed list of reasons, including "Seems to be under 18"; reporting also blocks). Sessions reported by several people are closed automatically; each reported session creates an encrypted moderation record (photo, reasons, time) kept for 30 days and reviewed by our team. Contact: amini.sep@gmail.com, also shown in Menu > Safety and reports.
