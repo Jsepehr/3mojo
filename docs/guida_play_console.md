@@ -49,7 +49,7 @@ scripts/build_release.sh android --check               # controlla la configuraz
 scripts/build_release.sh android                       # crea l'AAB firmato e offuscato
 ```
 
-Il file è `build/app/outputs/bundle/release/app-release.aab`. I simboli di Dart vanno in
+Il file finale è `build/release/release_lemani_<versione>_<build>.aab` (per esempio `release_lemani_1.0.0_3.aab`: senza `+`, che in un nome di file può dare problemi nei caricamenti da browser). Lo crea `scripts/name_release.sh`, chiamato da `build_release.sh`; per un test senza i controlli sui pagamenti: `scripts/build_android.sh aab --api-url https://…` (anche `apk` o `both`). I simboli di Dart vanno in
 `symbols/<versione>/android` (non in git): **conservarli**, servono a leggere i crash.
 Ad ogni nuovo caricamento alzare il numero dopo il `+` in `pubspec.yaml` (`1.0.0+2`).
 

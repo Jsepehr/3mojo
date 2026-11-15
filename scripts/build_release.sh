@@ -15,6 +15,9 @@
 # GOOGLE_CLOUD_PROJECT_NUMBER. Una release senza queste cose si avvierebbe ma
 # "Non disponibile" ai pagamenti e senza server: meglio non costruirla.
 #
+# Il file Android finale si chiama release_lemani_<versione>_<build>.aab e sta
+# in build/release/ (scripts/name_release.sh).
+#
 # Le build usano --obfuscate e --split-debug-info=symbols/<versione>+<build>/<piattaforma>:
 # i simboli NON vanno in git (symbols/ è in .gitignore) ma vanno archiviati
 # (es. caricati su Crashlytics/Play Console o conservati con la release).
@@ -34,7 +37,7 @@ while [ $# -gt 0 ]; do
       [ $# -gt 0 ] || { echo "ERRORE: --config richiede un percorso." >&2; exit 1; }
       config="$1"
       ;;
-    -h|--help) sed -n '2,20p' "$0"; exit 0 ;;
+    -h|--help) sed -n "2,23p" "$0"; exit 0 ;;
     *) echo "ERRORE: argomento sconosciuto: $1 (usa ios, android, all, --check, --config)" >&2; exit 1 ;;
   esac
   shift
@@ -115,6 +118,7 @@ fi
 if [ "$target" = "android" ] || [ "$target" = "all" ]; then
   mkdir -p "symbols/$version/android"
   flutter build appbundle "${common[@]}" "--split-debug-info=symbols/$version/android"
+  scripts/name_release.sh aab
 fi
 
 echo
