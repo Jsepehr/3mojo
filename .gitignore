@@ -69,3 +69,8 @@ app.*.map.json
 # servono a simbolizzare i crash di quella versione precisa.
 /config/release.json
 /symbols/
+
+# Ponte Telegram: configurazione e sessione locali
+tools/telegram_bridge/config.json
+tools/telegram_bridge/.session
+tools/telegram_bridge/__pycache__/

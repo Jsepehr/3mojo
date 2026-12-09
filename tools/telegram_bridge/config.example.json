@@ -1,0 +1,6 @@
+{
+  "allowed_user_id": 0,
+  "keychain_service": "lemani-telegram-bot",
+  "allowed_tools": "Read,Glob,Grep",
+  "timeout_seconds": 600
+}
