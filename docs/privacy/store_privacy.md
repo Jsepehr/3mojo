@@ -134,7 +134,7 @@
 - **Guideline 1.2 "filtraggio"**: non c'è un filtro automatico dei contenuti offensivi in foto e chat (solo il controllo del volto). Lo compensano liste chiuse, chat solo dopo un sì reciproco, blocco e segnalazione. Se Apple lo chiede, valutare un controllo on-device della nudità nel selfie (decisione di prodotto).
 - **Guideline 1.1.4** (app di "hookup"): nessuna opzione romantica o sessuale, solo proposte neutre. Tenerlo così anche nelle schermate dello store.
 - **Guideline 5.1.1(v)** (cancellazione dell'account): non si applica, non ci sono account.
-- **Guideline 5.1.1(i)**: link all'informativa in App Store Connect **e** dentro l'app. **In app fatto** (`UiPrivacyPolicy`: menu, "Informazioni", profilo, termini). **Manca ancora l'URL pubblico** da mettere nella scheda di App Store Connect (Privacy Policy URL) e di Play Console, e in `PrivacyPolicyInfo.publicUrl` (oggi il segnaposto `https://raen.example/privacy`).
+- **Guideline 5.1.1(i)**: link all'informativa in App Store Connect **e** dentro l'app. **In app fatto** (`UiPrivacyPolicy`: menu, "Informazioni", profilo, termini). **Manca ancora l'URL pubblico** da mettere nella scheda di App Store Connect (Privacy Policy URL) e di Play Console, e in `PrivacyPolicyInfo.publicUrl` (oggi il segnaposto `https://lemani.example/privacy`).
 - **Attestazione**: se è in `enforce` durante la revisione, i dispositivi di Apple sono reali e App Attest funziona. Il simulatore no.
 - **Google Play**: politica "Contenuti generati dagli utenti" (termini accettati, segnalazione e blocco in app, moderazione); dating app → pubblico di destinazione **solo 18+**; nessun annuncio; dichiarazione "L'app contiene annunci?" → No.
 

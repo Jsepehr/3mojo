@@ -249,7 +249,7 @@ void main() {
         StoreConfig.isConfigured(StoreConfig.androidUnlockProductId),
         isFalse,
       );
-      expect(StoreConfig.isConfigured('it.ameol.raen.unlock_2h'), isTrue);
+      expect(StoreConfig.isConfigured('com.lemani.app.unlock_2h'), isTrue);
       expect(
         StoreConfig.unlockProductIdFor(TargetPlatform.iOS, isWeb: false),
         isNull,

@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<!--
-	App Attest (verifica del dispositivo, canale `raen/attestation` in
+	App Attest (verifica del dispositivo, canale `lemani/attestation` in
 	AppDelegate.swift). Usato solo dalle configurazioni Release e Profile
 	(CODE_SIGN_ENTITLEMENTS nel progetto): i build di debug usano
 	l'attestazione finta e non ne hanno bisogno.

@@ -88,14 +88,14 @@ enum PrivacyCover {
   }
 }
 
-/// Lato iOS del canale `raen/face_detection` (vedi `face_detector_io.dart`):
+/// Lato iOS del canale `lemani/face_detection` (vedi `face_detector_io.dart`):
 /// Apple Vision sul dispositivo, nessuna foto lascia il telefono. Al posto di
 /// Google ML Kit perché i suoi Pod escludono arm64 dal simulatore iOS (su
 /// Android il canale usa `android.media.FaceDetector`, vedi
 /// `FaceDetectionChannel.kt`: stesso metodo, argomento e risultato).
 enum FaceDetectionChannel {
   static func register(with messenger: FlutterBinaryMessenger) {
-    let channel = FlutterMethodChannel(name: "raen/face_detection", binaryMessenger: messenger)
+    let channel = FlutterMethodChannel(name: "lemani/face_detection", binaryMessenger: messenger)
     channel.setMethodCallHandler { call, result in
       guard call.method == "detectFace" else {
         result(FlutterMethodNotImplemented)
@@ -136,7 +136,7 @@ enum FaceDetectionChannel {
   }
 }
 
-/// Lato iOS del canale `raen/attestation` (vedi
+/// Lato iOS del canale `lemani/attestation` (vedi
 /// `attestation_data_source_impl.dart`): **App Attest**. A ogni richiesta
 /// genera una chiave **nuova** nel Secure Enclave (`generateKey`) e la fa
 /// attestare da Apple con il `clientDataHash` ricevuto (`SHA-256(utf8(nonce))`
@@ -153,7 +153,7 @@ enum FaceDetectionChannel {
 /// (`Runner.entitlements`, configurazioni Release/Profile).
 enum AttestationChannel {
   static func register(with messenger: FlutterBinaryMessenger) {
-    let channel = FlutterMethodChannel(name: "raen/attestation", binaryMessenger: messenger)
+    let channel = FlutterMethodChannel(name: "lemani/attestation", binaryMessenger: messenger)
     channel.setMethodCallHandler { call, result in
       guard call.method == "appAttest" else {
         result(FlutterMethodNotImplemented)

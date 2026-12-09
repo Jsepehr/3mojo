@@ -22,7 +22,7 @@ class _Verifier implements ReceiptVerifier {
       VerifiedPurchase(
         platform: platform,
         transactionKey: claim.transactionId,
-        productId: 'raen.unlock_2h',
+        productId: 'lemani.unlock_2h',
         purchasedAt: DateTime.utc(2026, 10, 23, 12),
         alreadyConsumed: false,
         storeEnforcesSingleUse: false,
@@ -34,7 +34,7 @@ class _Verifier implements ReceiptVerifier {
 
 PurchaseClaim _claim(String id) => PurchaseClaim(
   platform: StorePlatform.ios,
-  productId: 'raen.unlock_2h',
+  productId: 'lemani.unlock_2h',
   receipt: 'receipt-$id',
   transactionId: id,
 );
@@ -52,7 +52,7 @@ class _Process {
     );
     service = UnlockPurchaseService(
       verifiers: {StorePlatform.ios: _Verifier()},
-      productIds: {StorePlatform.ios: 'raen.unlock_2h'},
+      productIds: {StorePlatform.ios: 'lemani.unlock_2h'},
       registry: registry,
       paywallStore: paywall,
       now: clock,

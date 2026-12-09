@@ -9,7 +9,7 @@ import 'package:threemojo_server/src/protocol_version.dart';
 /// — il tempo residuo sull'orologio del server (`0` se non vale), su cui il
 /// client riallinea la scadenza che mostra a ogni controllo.
 ///
-/// Risponde 426 se `X-Raen-Protocol` è troppo vecchio (`ProtocolPolicy`) e
+/// Risponde 426 se `X-Lemani-Protocol` è troppo vecchio (`ProtocolPolicy`) e
 /// 413 oltre 4 KB di corpo.
 ///
 /// POST e non GET apposta: il token viaggia nel corpo, non nell'URL — gli

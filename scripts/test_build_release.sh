@@ -10,7 +10,7 @@ tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 fail=0
 
-valid='{"API_BASE_URL":"https://api.raen.app","REAL_PAYMENTS":true,"IOS_UNLOCK_PRODUCT_ID":"app.raen.unlock2h","ANDROID_UNLOCK_PRODUCT_ID":"unlock_2h","GOOGLE_CLOUD_PROJECT_NUMBER":123456789}'
+valid='{"API_BASE_URL":"https://api.lemani.app","REAL_PAYMENTS":true,"IOS_UNLOCK_PRODUCT_ID":"app.lemani.unlock2h","ANDROID_UNLOCK_PRODUCT_ID":"unlock_2h","GOOGLE_CLOUD_PROJECT_NUMBER":123456789}'
 
 expect_fail() { # nome, json, testo atteso nel messaggio
   printf '%s' "$2" > "$tmp/c.json"
@@ -27,9 +27,9 @@ rm -f "$tmp/none.json"
 out="$(scripts/build_release.sh all --check --config "$tmp/none.json" 2>&1)"; [ $? -eq 1 ] && grep -q "manca" <<<"$out" && echo "ok  config assente" || { echo "KO  config assente"; fail=1; }
 expect_fail "esempio com'è" "$(cat config/release.example.json)" "segnaposto"
 expect_fail "http" "${valid/https:/http:}" "deve essere https"
-expect_fail "dominio example" "${valid/api.raen.app/raen.example}" "API_BASE_URL"
+expect_fail "dominio example" "${valid/api.lemani.app/lemani.example}" "API_BASE_URL"
 expect_fail "pagamenti spenti" "${valid/\"REAL_PAYMENTS\":true/\"REAL_PAYMENTS\":false}" "REAL_PAYMENTS"
-expect_fail "product id TODO" "${valid/app.raen.unlock2h/TODO_REPLACE_x}" "IOS_UNLOCK_PRODUCT_ID"
+expect_fail "product id TODO" "${valid/app.lemani.unlock2h/TODO_REPLACE_x}" "IOS_UNLOCK_PRODUCT_ID"
 expect_fail "product id mancante" "${valid/,\"ANDROID_UNLOCK_PRODUCT_ID\":\"unlock_2h\"/}" "ANDROID_UNLOCK_PRODUCT_ID"
 expect_fail "progetto Google a 0" "${valid/123456789/0}" "GOOGLE_CLOUD_PROJECT_NUMBER"
 

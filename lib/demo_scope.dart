@@ -125,7 +125,7 @@ import 'l10n/generated/app_localizations.dart';
 
 /// Il "mondo" della **demo dichiarata**: la seconda radice di composizione
 /// dell'app, accanto ad `App`. Esiste solo mentre `ProDemo.isActive`: allora
-/// `RaenApp` lo mette sopra il `Navigator`, così **tutte** le pagine (anche
+/// `LemaniApp` lo mette sopra il `Navigator`, così **tutte** le pagine (anche
 /// tendine, dialoghi e la pagina del match) leggono i provider della demo,
 /// che coprono quelli reali con gli stessi tipi.
 ///

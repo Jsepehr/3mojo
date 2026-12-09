@@ -17,7 +17,7 @@ class FakeAttestationVerifier implements AttestationVerifier {
 
   /// Lo stesso prefisso di `AttestationConfig.fakeTokenPrefix` nell'app.
   /// Non è un segreto.
-  static const tokenPrefix = 'raen-fake-attestation:';
+  static const tokenPrefix = 'lemani-fake-attestation:';
 
   static String tokenFor(String nonce) => '$tokenPrefix$nonce';
 

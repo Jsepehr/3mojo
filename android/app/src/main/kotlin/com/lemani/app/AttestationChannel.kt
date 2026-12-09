@@ -10,7 +10,7 @@ import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodChannel
 
 /**
- * Lato Android del canale `raen/attestation` (vedi
+ * Lato Android del canale `lemani/attestation` (vedi
  * `attestation_data_source_impl.dart`): un token della **Play Integrity API,
  * Standard request**, legato al challenge del server con `requestHash`
  * (`hex(SHA-256(utf8(nonce)))`, calcolato in Dart).
@@ -32,7 +32,7 @@ object AttestationChannel {
 
     fun register(messenger: BinaryMessenger, context: Context) {
         val manager = IntegrityManagerFactory.createStandard(context)
-        MethodChannel(messenger, "raen/attestation").setMethodCallHandler { call, result ->
+        MethodChannel(messenger, "lemani/attestation").setMethodCallHandler { call, result ->
             if (call.method != "playIntegrityToken") {
                 result.notImplemented()
                 return@setMethodCallHandler

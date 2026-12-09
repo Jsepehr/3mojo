@@ -299,7 +299,7 @@ void main() {
     expect(tester.widget<FilledButton>(accept).onPressed, isNull);
 
     await tester.tap(
-      find.text(l10n.i_agree_that_raen_uses_my_gender_and_who_i_want_to_meet),
+      find.text(l10n.i_agree_that_lemani_uses_my_gender_and_who_i_want_to_meet),
     );
     await tester.pump();
     await tester.tap(accept);

@@ -9,7 +9,7 @@
 | Titolare | **[Ragione sociale, sede legale, P.IVA]** |
 | Rappresentante legale | **[Nome]** |
 | Contatto privacy | **[email dedicata, es. privacy@…]** |
-| Contatto di sicurezza (in app) | **[oggi segnaposto `safety@raen.example` in `lib/core/config/safety_contact.dart`: da sostituire]** |
+| Contatto di sicurezza (in app) | **[oggi segnaposto `safety@lemani.example` in `lib/core/config/safety_contact.dart`: da sostituire]** |
 | DPO | **[Nome e contatti, oppure "non nominato" con la motivazione]** |
 | Rappresentante UE (art. 27) | **[Solo se il titolare non è stabilito nell'UE]** |
 | Data di compilazione / ultimo aggiornamento | 23/10/2026 (bozza) |

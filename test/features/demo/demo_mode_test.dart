@@ -355,7 +355,7 @@ class _RealWorld {
           ),
         ),
       ],
-      child: const RaenApp(),
+      child: const LemaniApp(),
     );
   }
 }

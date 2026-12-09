@@ -7,7 +7,7 @@ import 'attestation_data_source.dart';
 import 'device_attestation.dart';
 
 /// Implementazione **reale**, tramite il canale nativo nostro
-/// `raen/attestation` (come `raen/face_detection`, nessun plugin di terzi):
+/// `lemani/attestation` (come `lemani/face_detection`, nessun plugin di terzi):
 /// - **Android** (`AttestationChannel.kt`): Play Integrity API, **Standard
 ///   request**, con `requestHash = hex(SHA-256(utf8(nonce)))` e il numero
 ///   del progetto Google Cloud ([AttestationConfig.googleCloudProjectNumber]).
@@ -32,7 +32,7 @@ class AttestationDataSourceImpl implements AttestationDataSource {
     TargetPlatform? platform,
     bool isWeb = kIsWeb,
     int cloudProjectNumber = AttestationConfig.googleCloudProjectNumber,
-  }) : _channel = channel ?? const MethodChannel('raen/attestation'),
+  }) : _channel = channel ?? const MethodChannel('lemani/attestation'),
        _platform = platform ?? defaultTargetPlatform,
        _isWeb = isWeb,
        _cloudProjectNumber = cloudProjectNumber;

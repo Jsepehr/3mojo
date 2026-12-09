@@ -5,7 +5,7 @@ import '/core/usecases/usecase.dart';
 import '../../domain/usecases/check_demo_available_usecase.dart';
 
 /// Se la **demo dichiarata** è aperta. Vive nel mondo reale (provider di
-/// `App`): quando [isActive] è `true`, `RaenApp` mette `DemoScope` sopra
+/// `App`): quando [isActive] è `true`, `LemaniApp` mette `DemoScope` sopra
 /// tutte le pagine — i provider della demo (datasource finti, sessione in
 /// memoria tutta sua) coprono quelli reali, che restano fermi e intatti
 /// sotto. Uscendo ([leave]) `DemoScope` sparisce con tutto ciò che conteneva.

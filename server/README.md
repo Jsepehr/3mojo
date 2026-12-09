@@ -64,7 +64,7 @@ per i client già usciti.
 | Variabile | Effetto |
 |---|---|
 | `LEMANI_ENV` | `production` = **fail closed**: il server NON parte se `PAYMENTS_MODE` non è `real`, se `MODERATION_KEY` manca o non è valida, se `ADMIN_TOKEN` ha meno di 32 caratteri o manca, se manca `PAYMENTS_TRANSACTION_HASH_KEY` (fissa, 32 byte in base64), o se sono impostati `DEBUG_ENDPOINTS_TOKEN`, `ADMIN_ALLOW_INSECURE_HTTP` (diverso da `false`) o `ATTESTATION_ALLOW_FAKE`; tutti i motivi insieme nel messaggio d'errore. In production anche il CORS è spento (vedi `CORS_ALLOW_ORIGIN`). `development` o vuoto = i default da sviluppo. Qualsiasi altro valore (un refuso: `prod`) rifiuta l'avvio. Vale **sempre**, anche senza `LEMANI_ENV`: `PAYMENTS_MODE=fake` esplicito con `TLS_CERT_PATH` o `TRUSTED_PROXY` rifiuta l'avvio. |
-| `DATA_DIR` | Cartella dello stato degli acquisti (`unlocks.state`, cifrato, `600`, dentro una cartella `700`). Default `data` nella cartella di lavoro (nell'immagine Docker `/var/lib/raen/data`, un volume). Usata solo con `PAYMENTS_TRANSACTION_HASH_KEY` impostata. |
+| `DATA_DIR` | Cartella dello stato degli acquisti (`unlocks.state`, cifrato, `600`, dentro una cartella `700`). Default `data` nella cartella di lavoro (nell'immagine Docker `/var/lib/lemani/data`, un volume). Usata solo con `PAYMENTS_TRANSACTION_HASH_KEY` impostata. |
 | `MAX_WS_CONNECTIONS` | Tetto alle connessioni WebSocket aperte insieme (default 2000): oltre, `GET /ws` risponde 503 `Retry-After` prima dell'upgrade. Tarare sul limite di memoria (ogni sessione porta un selfie fino a ~230 KB). |
 | `MIN_PROTOCOL_VERSION` | Alza il minimo del protocollo accettato (default: N-1, vedi [Versione del protocollo](#versione-del-protocollo)); mai oltre la versione attuale. I client sotto il minimo ricevono `updateRequired`. |
 | `METRICS_TOKEN` | Almeno 32 caratteri: abilita `GET /metrics` anche da fuori loopback (`Authorization: Bearer <token>`). Senza, solo da loopback diretto. |
@@ -116,7 +116,7 @@ troppo vecchia riceve `{"type":"error","code":"updateRequired","minProtocol":…
 "protocol":…}` e il socket si chiude con **4012**, prima di ogni altro controllo
 (nessun Start contato); il client lo tratta come definitivo (nessuna
 riconnessione automatica) e invita ad aggiornare. Una versione più nuova è
-accettata. Le rotte `/paywall/*` leggono l'header `X-Raen-Protocol` (assente = 0)
+accettata. Le rotte `/paywall/*` leggono l'header `X-Lemani-Protocol` (assente = 0)
 e rispondono **426** `{"code":"updateRequired"}` sotto il minimo (con lo stesso
 header, valorizzato con la versione attuale).
 
@@ -353,7 +353,7 @@ dart build/bin/server.dart
 # Pagamenti veri, sandbox
 PAYMENTS_MODE=real APPLE_BUNDLE_ID=com.lemani.app APPLE_PRODUCT_ID=<id> \
 APPLE_ENVIRONMENT=sandbox GOOGLE_PACKAGE_NAME=com.lemani.app \
-GOOGLE_PRODUCT_ID=<id> GOOGLE_SERVICE_ACCOUNT_JSON_PATH=/etc/raen/play.json \
+GOOGLE_PRODUCT_ID=<id> GOOGLE_SERVICE_ACCOUNT_JSON_PATH=/etc/lemani/play.json \
 dart build/bin/server.dart
 ```
 

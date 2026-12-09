@@ -21,7 +21,7 @@ class ProtocolConfig {
   static const int version = 1;
 
   /// Header HTTP con cui si dichiara [version] (rotte `/paywall/*`).
-  static const String httpHeader = 'X-Raen-Protocol';
+  static const String httpHeader = 'X-Lemani-Protocol';
 
   /// Codice di chiusura WebSocket con cui il server dice "aggiorna l'app".
   static const int closeCodeUpdateRequired = 4012;

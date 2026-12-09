@@ -343,8 +343,8 @@ void main() {
       'checkHttp: 426 only for a declared version below the minimum',
       () async {
         const policy = ProtocolPolicy(minimum: 1);
-        expect(policy.checkHttp({'x-raen-protocol': '1'}), isNull);
-        expect(policy.checkHttp({'x-raen-protocol': '5'}), isNull);
+        expect(policy.checkHttp({'x-lemani-protocol': '1'}), isNull);
+        expect(policy.checkHttp({'x-lemani-protocol': '5'}), isNull);
         final refused = policy.checkHttp({});
         expect(refused!.statusCode, 426);
         expect((await refused.json() as Map)['code'], 'updateRequired');

@@ -25,11 +25,11 @@ void main() {
 
   Map<String, String> fullReal() => {
     'PAYMENTS_MODE': 'real',
-    'APPLE_BUNDLE_ID': 'it.ameol.raen',
-    'APPLE_PRODUCT_ID': 'raen.unlock_2h',
+    'APPLE_BUNDLE_ID': 'com.lemani.app',
+    'APPLE_PRODUCT_ID': 'lemani.unlock_2h',
     'APPLE_ENVIRONMENT': 'production',
-    'GOOGLE_PACKAGE_NAME': 'it.ameol.raen',
-    'GOOGLE_PRODUCT_ID': 'raen.unlock_2h',
+    'GOOGLE_PACKAGE_NAME': 'com.lemani.app',
+    'GOOGLE_PRODUCT_ID': 'lemani.unlock_2h',
     'GOOGLE_SERVICE_ACCOUNT_JSON_PATH': accountPath,
   };
 
@@ -97,10 +97,10 @@ void main() {
     );
 
     expect(config.problems, isEmpty);
-    expect(config.apple?.productId, 'raen.unlock_2h');
+    expect(config.apple?.productId, 'lemani.unlock_2h');
     expect(config.apple?.acceptedEnvironments, {'Production', 'Sandbox'});
     expect(config.apple?.apiCredentials, isNull);
-    expect(config.google?.packageName, 'it.ameol.raen');
+    expect(config.google?.packageName, 'com.lemani.app');
     expect(payments.appleNotifications, isNull);
     expect(payments.googleNotifications, isNull);
   });

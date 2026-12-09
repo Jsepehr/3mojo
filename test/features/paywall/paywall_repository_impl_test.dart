@@ -58,7 +58,7 @@ class _FakeRemote implements PaywallRemoteDataSource {
 
 const _purchase = StorePurchase(
   platform: StorePlatform.appStore,
-  productId: 'raen.unlock_2h',
+  productId: 'lemani.unlock_2h',
   transactionId: '2000000123456789',
   verificationData: 'eyJ.jws.sig',
 );
@@ -109,7 +109,7 @@ void main() {
         expect(local.savedFor, const Duration(seconds: 7199));
         expect(remote.lastRedeemed?.toJson(), {
           'platform': 'ios',
-          'productId': 'raen.unlock_2h',
+          'productId': 'lemani.unlock_2h',
           'receipt': 'eyJ.jws.sig',
           'transactionId': '2000000123456789',
         });
@@ -199,7 +199,7 @@ void main() {
 
       expect(headers, hasLength(2));
       for (final h in headers) {
-        expect(h['X-Raen-Protocol'] ?? h['x-raen-protocol'], '1');
+        expect(h['X-Lemani-Protocol'] ?? h['x-lemani-protocol'], '1');
       }
     });
 
@@ -288,7 +288,7 @@ void main() {
         'fake_receipt_verifier_test.dart)', () {
       expect(
         FakeStoreReceipt.sign('fake-store-v1.eyJhIjoxfQ'),
-        'LLfo3GhM_V-1Nun58mbJcrTN2QrUdJqfWDWlYokf-VI',
+        '7y9V6f18XvZe0qV0V4AtSxrNYsjdXO0PNFEIJvjVN5U',
       );
     });
 

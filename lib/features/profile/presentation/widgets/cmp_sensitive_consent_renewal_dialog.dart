@@ -46,7 +46,7 @@ class _CmpSensitiveConsentRenewalDialogState
               contentPadding: EdgeInsets.zero,
               controlAffinity: ListTileControlAffinity.leading,
               title: Text(
-                l10n.i_agree_that_raen_uses_my_gender_and_who_i_want_to_meet,
+                l10n.i_agree_that_lemani_uses_my_gender_and_who_i_want_to_meet,
               ),
               value: _checked,
               onChanged: (value) => setState(() => _checked = value ?? false),

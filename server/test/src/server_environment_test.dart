@@ -162,8 +162,8 @@ void main() {
   test('DATA_DIR defaults to ./data', () {
     expect(ServerEnvironment.dataDir({}), 'data');
     expect(
-      ServerEnvironment.dataDir({'DATA_DIR': ' /var/lib/raen '}),
-      '/var/lib/raen',
+      ServerEnvironment.dataDir({'DATA_DIR': ' /var/lib/lemani '}),
+      '/var/lib/lemani',
     );
   });
 }

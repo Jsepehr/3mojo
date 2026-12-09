@@ -62,13 +62,13 @@ class StoreConfig {
 
   /// Il prodotto del negozio simulato: lo stesso che il server accetta con
   /// `PAYMENTS_MODE=fake` (`FakeReceiptVerifier.productId`).
-  static const String fakeUnlockProductId = 'raen.fake.unlock_2h';
+  static const String fakeUnlockProductId = 'lemani.fake.unlock_2h';
 
   /// Chiave (pubblica, **non** un segreto) con cui il negozio simulato firma
   /// le ricevute finte: la stessa di `FakeReceiptVerifier.signingKey` sul
   /// server. Serve solo a riconoscerle e a scartare quelle rovinate.
   static const String fakeStoreSigningKey =
-      'raen-fake-store-not-a-real-payment';
+      'lemani-fake-store-not-a-real-payment';
 
   static bool isConfigured(String productId) =>
       productId.isNotEmpty && !productId.startsWith(notConfiguredPrefix);

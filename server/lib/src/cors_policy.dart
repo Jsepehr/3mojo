@@ -9,7 +9,7 @@ import 'dart:io';
 /// - **production** (`LEMANI_ENV=production`): **nessun** header CORS, il
 ///   browser blocca le chiamate da altre origini — a meno che
 ///   `CORS_ALLOW_ORIGIN` elenchi origini precise (separate da virgola, es.
-///   `https://raen.example`): allora solo quelle, riecheggiate come
+///   `https://lemani.example`): allora solo quelle, riecheggiate come
 ///   `Access-Control-Allow-Origin` con `Vary: Origin`.
 /// - `CORS_ALLOW_ORIGIN=*` forza il vecchio comportamento in qualunque
 ///   ambiente (sconsigliato in production), `CORS_ALLOW_ORIGIN=none` lo
@@ -61,7 +61,7 @@ class CorsPolicy {
       'Access-Control-Allow-Origin': allowed,
       'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
       // `Authorization` non c'è apposta (vedi la doc della classe).
-      'Access-Control-Allow-Headers': 'Content-Type, X-Raen-Protocol',
+      'Access-Control-Allow-Headers': 'Content-Type, X-Lemani-Protocol',
       if (!allowAny) 'Vary': 'Origin',
     };
   }

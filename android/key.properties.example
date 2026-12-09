@@ -11,8 +11,8 @@
 # debug e profile continuano a funzionare con le chiavi di debug.
 
 # Percorso del keystore: assoluto, oppure relativo a android/app/.
-# Meglio fuori dal repository, ad es. /Users/<utente>/raen-upload-keystore.jks
-storeFile=/percorso/assoluto/raen-upload-keystore.jks
+# Meglio fuori dal repository, ad es. /Users/<utente>/lemani-upload-keystore.jks
+storeFile=/percorso/assoluto/lemani-upload-keystore.jks
 storePassword=PASSWORD_DEL_KEYSTORE
 keyAlias=upload
 keyPassword=PASSWORD_DELLA_CHIAVE

@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '/core/errors/failures.dart';
-import '/core/theme/raen_colors.dart';
+import '/core/theme/lemani_colors.dart';
 import '/core/widgets/cmp_busy_filled_button.dart';
 import '/core/widgets/cmp_inline_error.dart';
 import '/core/widgets/cmp_loading_indicator.dart';
@@ -207,14 +207,14 @@ class _UiStartSessionState extends State<UiStartSession> {
                 Positioned.fill(
                   child: DecoratedBox(
                     decoration: BoxDecoration(
-                      color: RaenColors.of(context).photoScrim,
+                      color: LemaniColors.of(context).photoScrim,
                       borderRadius: BorderRadius.circular(
                         CmpPhoto.radiusFor(_selfieSize),
                       ),
                     ),
                     child: Center(
                       child: CmpLoadingIndicator(
-                        color: RaenColors.of(context).onPhoto,
+                        color: LemaniColors.of(context).onPhoto,
                       ),
                     ),
                   ),

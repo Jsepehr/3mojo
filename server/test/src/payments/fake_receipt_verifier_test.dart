@@ -39,7 +39,7 @@ void main() {
     // si rompe.
     expect(
       await FakeReceiptVerifier.sign('fake-store-v1.eyJhIjoxfQ'),
-      'LLfo3GhM_V-1Nun58mbJcrTN2QrUdJqfWDWlYokf-VI',
+      '7y9V6f18XvZe0qV0V4AtSxrNYsjdXO0PNFEIJvjVN5U',
     );
   });
 

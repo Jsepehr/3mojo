@@ -32,9 +32,9 @@ class _FakeIapPlatform extends InAppPurchasePlatform {
     Set<String> identifiers,
   ) async => ProductDetailsResponse(
     productDetails: [
-      if (identifiers.contains('raen.unlock_2h'))
+      if (identifiers.contains('lemani.unlock_2h'))
         ProductDetails(
-          id: 'raen.unlock_2h',
+          id: 'lemani.unlock_2h',
           title: 'Unlock',
           description: '2 hours',
           price: '1,09 €',
@@ -66,7 +66,7 @@ class _FakeIapPlatform extends InAppPurchasePlatform {
 PurchaseDetails _details(
   PurchaseStatus status, {
   String id = '2000000123456789',
-  String productId = 'raen.unlock_2h',
+  String productId = 'lemani.unlock_2h',
 }) => PurchaseDetails(
   purchaseID: id,
   productID: productId,
@@ -92,7 +92,7 @@ void main() {
     platform = _FakeIapPlatform();
     InAppPurchasePlatform.instance = platform;
     store = StoreBillingDataSourceImpl(
-      productId: 'raen.unlock_2h',
+      productId: 'lemani.unlock_2h',
       inAppPurchase: iap,
       platform: StorePlatform.appStore,
     );

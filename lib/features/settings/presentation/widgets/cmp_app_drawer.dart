@@ -114,7 +114,7 @@ class CmpAppDrawer extends StatelessWidget {
         : box.localToGlobal(Offset.zero) & box.size;
     Navigator.of(context).pop();
     final storeUrl = AppStoreLinks.current;
-    final text = l10n.check_out_raen_an_app_to_meet_people_nearby_in_real_time;
+    final text = l10n.check_out_lemani_an_app_to_meet_people_nearby_in_real_time;
     SharePlus.instance.share(
       ShareParams(
         text: storeUrl == null ? text : '$text\n$storeUrl',

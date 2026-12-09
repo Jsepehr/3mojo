@@ -264,8 +264,8 @@
   "@meet_people_nearby_in_real_time": {
     "description": "Short description shown in the About dialog"
   },
-  "check_out_raen_an_app_to_meet_people_nearby_in_real_time": "Check out Lemani, an app to meet people nearby in real time!",
-  "@check_out_raen_an_app_to_meet_people_nearby_in_real_time": {
+  "check_out_lemani_an_app_to_meet_people_nearby_in_real_time": "Check out Lemani, an app to meet people nearby in real time!",
+  "@check_out_lemani_an_app_to_meet_people_nearby_in_real_time": {
     "description": "Text shared through the native share sheet when the user taps Share app"
   },
   "my_profile": "My profile",
@@ -352,8 +352,8 @@
   "@i_confirm_i_am_at_least_18_years_old": {
     "description": "Required age confirmation"
   },
-  "i_agree_that_raen_uses_my_gender_and_who_i_want_to_meet": "I agree that Lemani uses my gender and who I want to meet to show me compatible people. It's sent only while I'm online and never shown — but people who can see me may guess who I'm looking for.",
-  "@i_agree_that_raen_uses_my_gender_and_who_i_want_to_meet": {
+  "i_agree_that_lemani_uses_my_gender_and_who_i_want_to_meet": "I agree that Lemani uses my gender and who I want to meet to show me compatible people. It's sent only while I'm online and never shown — but people who can see me may guess who I'm looking for.",
+  "@i_agree_that_lemani_uses_my_gender_and_who_i_want_to_meet": {
     "description": "Explicit consent for gender + preference (special category data)"
   },
   "save": "Save",
