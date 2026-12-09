@@ -346,7 +346,7 @@
   "demo_nearby_note": "Nella realtà compare chi resta fermo vicino a te da almeno un minuto.",
   "demo_unavailable_online": "La demo si apre solo da offline: prima premi Termina.",
   "demo_unlock_button": "Sblocca (demo)",
-  "demo_unlock_dialog_body": "Demo: nessun pagamento. Nell'app vera lo sblocco mostra tutti i profili vicini per 2 ore e si paga tramite lo store.",
+  "demo_unlock_dialog_body": "Demo: nessun pagamento. In questa versione dell'app tutti i profili vicini si vedono gratis: lo sblocco è solo simulato nella demo.",
   "demo_unlock_confirm": "Sblocca gratis",
   "demo_nothing_is_sent": "In demo non viene inviato nulla: la persona sparisce solo da questa demo.",
   "demo_chat_reply_1": "Ciao! 👋 Sono una persona dimostrativa: ti rispondo in automatico.",

@@ -346,7 +346,7 @@
   "demo_nearby_note": "In Wirklichkeit erscheint, wer mindestens eine Minute ruhig in deiner Nähe bleibt.",
   "demo_unavailable_online": "Die Demo lässt sich nur offline öffnen. Tippe zuerst auf Beenden.",
   "demo_unlock_button": "Freischalten (Demo)",
-  "demo_unlock_dialog_body": "Demo: keine Zahlung. In der echten App zeigt die Freischaltung 2 Stunden lang alle Profile in der Nähe und wird über den App-Store bezahlt.",
+  "demo_unlock_dialog_body": "Demo: keine Zahlung. In dieser Version der App sind alle Profile in der Nähe kostenlos sichtbar: Die Freischaltung wird nur in der Demo simuliert.",
   "demo_unlock_confirm": "Kostenlos freischalten",
   "demo_nothing_is_sent": "In der Demo wird nichts gesendet: Die Person verschwindet nur aus dieser Demo.",
   "demo_chat_reply_1": "Hi! 👋 Ich bin eine Demo-Person: Ich antworte automatisch.",

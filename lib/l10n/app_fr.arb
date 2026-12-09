@@ -346,7 +346,7 @@
   "demo_nearby_note": "En vrai, une personne apparaît quand elle reste immobile près de toi depuis au moins une minute.",
   "demo_unavailable_online": "La démo ne s’ouvre que hors ligne : appuie d’abord sur Terminer.",
   "demo_unlock_button": "Débloquer (démo)",
-  "demo_unlock_dialog_body": "Démo : aucun paiement. Dans la vraie app, le déblocage montre tous les profils à proximité pendant 2 heures et se paie via le store.",
+  "demo_unlock_dialog_body": "Démo : aucun paiement. Dans cette version de l'app, tous les profils à proximité sont visibles gratuitement : le déblocage n'est simulé que dans la démo.",
   "demo_unlock_confirm": "Débloquer gratuitement",
   "demo_nothing_is_sent": "Dans la démo, rien n’est envoyé : la personne disparaît seulement de cette démo.",
   "demo_chat_reply_1": "Salut ! 👋 Je suis une personne de démonstration : je te réponds automatiquement.",

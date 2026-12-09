@@ -278,7 +278,7 @@ Users must accept the Terms of Use (zero tolerance for objectionable content and
 Users must confirm they are at least 18 to create a profile; the age rating is 18+.
 
 PURCHASES
-This version has no in-app purchases: everything is free.
+This version has no in-app purchases: everything is free. The built-in demo also simulates an optional 2-hour unlock that may be introduced in a future version: in the real app of this version it is not available, nothing is locked and nothing can be bought.
 
 PRIVACY
 Location is used only while the app is open and online, and is never shown to other users (no distances). Gender and "who you want to meet" require explicit consent; "who you want to meet" is never shown to anyone, and gender only if the user chooses. Chats are relayed, never stored. The face check runs on-device (Apple Vision). No tracking, no ads, no analytics.

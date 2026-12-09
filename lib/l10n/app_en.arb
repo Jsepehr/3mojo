@@ -1528,7 +1528,7 @@
   "@demo_unlock_button": {
     "description": "Unlock button of the paywall banner in the demo: the unlock is simulated and free"
   },
-  "demo_unlock_dialog_body": "Demo: no payment. In the real app, unlocking shows every nearby profile for 2 hours and is paid through the app store.",
+  "demo_unlock_dialog_body": "Demo: no payment. In this version of the app all nearby profiles are free to see: the unlock is only simulated in the demo.",
   "@demo_unlock_dialog_body": {
     "description": "Body of the unlock confirmation dialog in the demo: no payment happens"
   },
