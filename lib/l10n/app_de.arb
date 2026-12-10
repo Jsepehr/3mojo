@@ -152,6 +152,7 @@
   "match_icebreaker_drink": "Ihr seid ganz in der Nähe. Schlag vor, wo ihr etwas trinken könnt.",
   "match_icebreaker_dance": "Ihr seid ganz in der Nähe. Schlag vor, wo ihr tanzen könnt.",
   "chat_message_too_long": "Nachricht zu lang: höchstens {max} Zeichen. Kürze sie und sende sie erneut.",
+  "chat_message_objectionable": "Diese Nachricht enthält Wörter, die in Lemani nicht erlaubt sind, und wurde nicht gesendet. Ändere sie und versuche es erneut.",
   "request_not_confirmed": "Die Anfrage wurde nie bestätigt: Vielleicht ist die Verbindung abgebrochen. Versuch es noch einmal.",
   "selfie_not_usable_title": "Selfie nicht verwendbar",
   "selfie_not_usable_body": "Wir konnten dein Selfie nicht zum Senden vorbereiten, deshalb sehen dich Leute in der Nähe nicht. Beende die Sitzung und mach ein neues.",

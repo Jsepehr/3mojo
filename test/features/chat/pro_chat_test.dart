@@ -115,6 +115,14 @@ void main() {
     },
   );
 
+  test('a message with words the app does not allow never enters the chat: '
+      'the failure goes back to the UI and nothing is sent', () async {
+    final failure = await proChat.sendMessage('sei una puttana');
+
+    expect(failure, const ObjectionableMessageFailure());
+    expect(proChat.messages, isEmpty);
+  });
+
   test(
     'receiving starts with the session, before any chat page is open',
     () async {
@@ -148,6 +156,11 @@ void main() {
         (await useCase(params('a' * 1001))).getLeft().toNullable(),
         isA<MessageTooLongFailure>(),
       );
+      expect(
+        (await useCase(params('f.u.c.k you'))).getLeft().toNullable(),
+        isA<ObjectionableMessageFailure>(),
+      );
+      expect((await useCase(params('Ciao, un caffè?'))).isRight(), isTrue);
       // 501 emoji = 1002 unità UTF-16: troppo lungo per il server.
       expect(
         (await useCase(params('😀' * 501))).getLeft().toNullable(),

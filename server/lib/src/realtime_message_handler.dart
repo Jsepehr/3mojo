@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:threemojo_server/src/block_store.dart';
+import 'package:threemojo_server/src/chat_text_filter.dart';
 import 'package:threemojo_server/src/connection_hub.dart';
 import 'package:threemojo_server/src/encounter_proposal.dart';
 import 'package:threemojo_server/src/encounter_store.dart';
@@ -379,6 +380,12 @@ class RealtimeMessageHandler {
     if (toPersonId is! String || text is! String) return;
     if (text.trim().isEmpty || text.length > maxChatTextLength) {
       _reject(sessionId, action, 'invalidText', extra);
+      return;
+    }
+    // Linea guida Apple 1.2: un metodo per filtrare i contenuti discutibili.
+    // Il messaggio non parte e non viene registrato (vedi `ChatTextFilter`).
+    if (ChatTextFilter.isObjectionable(text)) {
+      _reject(sessionId, action, 'objectionableText', extra);
       return;
     }
 

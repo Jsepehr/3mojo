@@ -618,6 +618,10 @@
       }
     }
   },
+  "chat_message_objectionable": "This message contains words that are not allowed in Lemani, so it was not sent. Change it and try again.",
+  "@chat_message_objectionable": {
+    "description": "Snackbar in the encounter chat: the message has words the app does not allow (zero tolerance, Apple guideline 1.2), so it was not sent; the text goes back into the field"
+  },
   "request_not_confirmed": "The request was never confirmed: the connection may have dropped. Try again.",
   "@request_not_confirmed": {
     "description": "Snackbar: an encounter request left the phone but the server never confirmed nor refused it within a few seconds; the person can be requested again"

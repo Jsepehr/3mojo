@@ -60,6 +60,13 @@ class MessageTooLongFailure extends ValidationFailure {
   List<Object?> get props => [message, maxLength];
 }
 
+/// Un messaggio di chat con parole che l'app non ammette (vedi
+/// `ChatTextFilter`): non parte e la UI lo dice subito. Il server ripete il
+/// controllo.
+class ObjectionableMessageFailure extends ValidationFailure {
+  const ObjectionableMessageFailure() : super('Objectionable message');
+}
+
 /// Una richiesta d'incontro partita verso il server ma mai confermata (né
 /// rifiutata) entro il tempo previsto: va considerata persa (vedi
 /// `FindLostEncounterRequestsUseCase`) e si può rimandare.

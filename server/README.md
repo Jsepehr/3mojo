@@ -290,6 +290,7 @@ ATTESTATION_MODE=enforce ATTESTATION_ALLOW_FAKE=true dart_frog dev
 | Verifica del dispositivo | risposta al `challenge` entro 25 s (nonce valido 20 s, una volta); 10 attestazioni verificate per IP al minuto (`ATTESTATION_MAX_PER_IP_PER_MINUTE`); al più 32 verifiche in corso, 10 s ciascuna | `SocketSession`, `AttestationGate` |
 | Selfie | solo JPEG, ≤ ~230 KB, metadati tolti | `SelfieValidator` |
 | Testo di chat | 1000 unità UTF-16 (come `SendMessageUseCase` nell'app); oltre → `rejected` `invalidText`, il socket resta aperto. Inoltrato solo con un match attivo | `RealtimeMessageHandler` |
+| Filtro del testo di chat | elenco chiuso di insulti pesanti, minacce, violenza sessuale e richieste di nudi nelle sei lingue (parole intere, dopo aver tolto accenti, trucchi con cifre/simboli, lettere ripetute e separatori); un messaggio filtrato non viene inoltrato né registrato e il mittente riceve `rejected` `objectionableText` (le app già installate lo mostrano come "non inviato"). Serve alla linea guida Apple 1.2 | `ChatTextFilter` |
 | Richieste d'incontro pendenti | 5 in uscita, 20 in entrata per sessione | `EncounterStore` |
 | Spostamenti | oltre 50 m/s (+250 m di tolleranza GPS) la presenza è scartata | `SessionStore.upsertPosition` |
 | Posizioni | al più una utile ogni 10 s per sessione; quelle in più sono ignorate in silenzio (`tooSoon`, nessun rifiuto, socket aperto) | `SessionStore.minPositionInterval` |

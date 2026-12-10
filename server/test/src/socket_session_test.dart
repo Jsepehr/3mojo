@@ -540,6 +540,38 @@ void main() {
       expect(b.last('chatMessage'), isNotNull);
     });
 
+    test('an objectionable chat text is not relayed and is rejected as '
+        'objectionableText, without closing the socket', () async {
+      final (a, b) = await matched();
+      final bForA = a.encounters('outgoing').single['otherPersonId'];
+
+      a.send({
+        'type': 'chatMessage',
+        'toPersonId': bForA,
+        'text': 'sei una puttana',
+        'clientMessageId': 'bad1',
+      });
+      await _settle();
+
+      expect(a.rejected('chatMessage'), {
+        'type': 'rejected',
+        'action': 'chatMessage',
+        'reason': 'objectionableText',
+        'clientMessageId': 'bad1',
+      });
+      expect(a.closedByServer, isFalse);
+      expect(b.last('chatMessage'), isNull);
+
+      // Un messaggio normale passa ancora.
+      a.send({
+        'type': 'chatMessage',
+        'toPersonId': bForA,
+        'text': 'Ciao, un caffè?',
+      });
+      await _settle();
+      expect(b.last('chatMessage'), isNotNull);
+    });
+
     test('only a frame over the much higher safety threshold closes the '
         'socket', () async {
       final (a, _) = await twoNeighbours();

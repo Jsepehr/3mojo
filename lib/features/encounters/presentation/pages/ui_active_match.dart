@@ -109,6 +109,14 @@ class _UiActiveMatchState extends State<UiActiveMatch> {
         SnackBar(content: Text(l10n.chat_message_too_long(failure.maxLength))),
       );
     }
+    // Parole non ammesse: il messaggio non parte e l'utente lo vede subito;
+    // il testo torna nel campo, da cambiare.
+    if (failure is ObjectionableMessageFailure && mounted) {
+      if (_textController.text.isEmpty) _textController.text = text;
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.chat_message_objectionable)),
+      );
+    }
   }
 
   static Widget? _buildLengthCounter(
