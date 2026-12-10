@@ -40,6 +40,12 @@ class ChatTextFilter {
     if (tokens.isEmpty) return false;
     for (final token in tokens) {
       if (_blockedWords.contains(token)) return true;
+      if (_allowedWords.contains(token)) continue;
+      // Parole attaccate ("troiabuttano"): per poche radici lunghe, che non
+      // compaiono in parole innocenti, basta che il pezzo ci sia.
+      for (final stem in _blockedStems) {
+        if (token.contains(stem)) return true;
+      }
     }
     // Frasi: confronto sul testo normalizzato, con spazi ai bordi.
     final spaced = ' ${tokens.join(' ')} ';
@@ -139,6 +145,12 @@ class ChatTextFilter {
     ..._arabic,
   }.map(_collapse).toSet();
 
+  /// Radici bloccate anche dentro una parola più lunga o attaccata ad altre.
+  static final List<String> _blockedStems = _stems.map(_collapse).toList();
+
+  /// Parole innocenti che contengono una radice (cognomi, piatti): passano.
+  static final Set<String> _allowedWords = _allowed.map(_collapse).toSet();
+
   static final List<String> _blockedPhrases = _phrases
       .map((phrase) => _tokens(phrase).join(' '))
       .toList();
@@ -166,6 +178,11 @@ class ChatTextFilter {
     'pedophile',
     'nudes',
     'kys',
+    'fuc',
+    'fck',
+    'fuk',
+    'fuq',
+    'fucc',
   ];
 
   static const _italian = [
@@ -239,6 +256,30 @@ class ChatTextFilter {
     'sharmuta',
     'kahba',
     'ibnelkalb',
+  ];
+
+  static const _stems = [
+    'puttan',
+    'buttana',
+    'troia',
+    'fuck',
+    'nigger',
+    'pedofil',
+    'pedophil',
+    'hurensohn',
+    'wichser',
+    'encul',
+    'connard',
+    'putain',
+    'vergewaltig',
+  ];
+
+  static const _allowed = [
+    'troiano',
+    'troiani',
+    'troiana',
+    'troiane',
+    'puttanesca',
   ];
 
   static const _phrases = [

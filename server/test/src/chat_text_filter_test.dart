@@ -52,6 +52,29 @@ void main() {
       }
     });
 
+    test('catches regional variants, glued words and short forms', () {
+      for (final text in [
+        'Ciao buttana',
+        'Figlio di troiabuttano',
+        'Fuc',
+        'fuckyou',
+        'unfuckingbelievable',
+        'andiamo a puttane',
+      ]) {
+        expect(ChatTextFilter.isObjectionable(text), isTrue, reason: text);
+      }
+    });
+
+    test('does not block innocent words that contain a blocked root', () {
+      for (final text in [
+        'Mi chiamo Stefano Troiano',
+        'Spaghetti alla puttanesca?',
+        'Scunthorpe',
+      ]) {
+        expect(ChatTextFilter.isObjectionable(text), isFalse, reason: text);
+      }
+    });
+
     test('matches whole words only', () {
       expect(
         ChatTextFilter.isObjectionable('therapist at the grape stand'),
