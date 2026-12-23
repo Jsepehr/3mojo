@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -56,6 +57,8 @@ void main() {
         'configured (placeholder)', (tester) async {
       var ends = 0;
       const failure = AppUpdateRequiredFailure();
+      // iOS: the App Store URL is still a placeholder (Android is live).
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
       await tester.pumpWidget(
         MaterialApp(
           locale: locale,
@@ -82,6 +85,7 @@ void main() {
       expect(find.text(l10n.retry), findsNothing);
       // The default URLs are placeholders (TODO_REPLACE): no broken link.
       expect(find.text(l10n.app_update_copy_link), findsNothing);
+      debugDefaultTargetPlatformOverride = null;
 
       await tester.ensureVisible(find.text(l10n.end_session));
       await tester.pumpAndSettle();

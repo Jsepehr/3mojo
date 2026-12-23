@@ -28,7 +28,7 @@ class AppUpdateConfig {
 
   static const String androidStoreUrl = String.fromEnvironment(
     'ANDROID_STORE_URL',
-    defaultValue: 'https://play.google.com/store/apps/details?id=TODO_REPLACE',
+    defaultValue: 'https://play.google.com/store/apps/details?id=com.lemani.app',
   );
 
   /// L'indirizzo dello store per [platform], o `null` se non è configurato
